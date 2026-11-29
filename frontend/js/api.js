@@ -7,12 +7,9 @@
 let API_BASE;
 if (window.location.protocol === 'file:') {
   // Abrindo arquivo diretamente (double-click index.html)
-  API_BASE = 'http://localhost:3000/api';
-} else if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-  // Desenvolvimento local (Live Server ou npx serve)
-  API_BASE = 'http://localhost:3000/api';
+  API_BASE = 'http://localhost:3001/api';
 } else {
-  // Produção (Render): Frontend e Backend dividem a mesma URL
+  // Seja localhost:3000, localhost:3001 ou produção, sempre usa a mesma origem
   API_BASE = `${window.location.origin}/api`;
 }
 

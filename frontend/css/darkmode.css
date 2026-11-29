@@ -120,3 +120,139 @@
   justify-content: center;
   line-height: 1;
 }
+
+/* ── Dashboard & Professor Pages Dark Mode Refinements ── */
+[data-theme="dark"] .stat-card {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  border-color: var(--color-border);
+  background: var(--color-surface);
+}
+
+[data-theme="dark"] .stat-card:hover {
+  border-color: rgba(204, 164, 59, 0.4);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .panel {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  border-color: var(--color-border);
+  background: var(--color-surface);
+}
+
+[data-theme="dark"] .activity-item {
+  border-color: var(--color-border);
+}
+
+[data-theme="dark"] .activity-item:hover {
+  background: var(--color-surface-2);
+}
+
+[data-theme="dark"] .activity-card-item,
+[data-theme="dark"] .activity-card {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  border-color: var(--color-border);
+  background: var(--color-surface);
+}
+
+[data-theme="dark"] .activity-card-top,
+[data-theme="dark"] .activity-card-footer {
+  border-color: var(--color-border);
+  background: var(--color-surface-2);
+}
+
+[data-theme="dark"] .activity-card-item:hover,
+[data-theme="dark"] .activity-card:hover {
+  border-color: rgba(204, 164, 59, 0.4);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+
+/* Ícones de tipos de atividades (garante alto contraste no tema escuro) */
+[data-theme="dark"] .activity-type-icon.type-video,
+[data-theme="dark"] .type-video {
+  background: rgba(239, 68, 68, 0.22) !important;
+  color: #f87171 !important;
+}
+
+[data-theme="dark"] .activity-type-icon.type-infografico,
+[data-theme="dark"] .type-infografico {
+  background: rgba(99, 102, 241, 0.22) !important;
+  color: #a5b4fc !important;
+}
+
+[data-theme="dark"] .activity-type-icon.type-site,
+[data-theme="dark"] .type-site {
+  background: rgba(16, 185, 129, 0.22) !important;
+  color: #6ee7b7 !important;
+}
+
+[data-theme="dark"] .activity-type-icon.type-tarefa,
+[data-theme="dark"] .type-tarefa {
+  background: rgba(245, 158, 11, 0.22) !important;
+  color: #fcd34d !important;
+}
+
+/* Botões de ícones e SVGs */
+[data-theme="dark"] .btn-icon-sm,
+[data-theme="dark"] .btn-icon {
+  border-color: var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+[data-theme="dark"] .btn-icon-sm:hover,
+[data-theme="dark"] .btn-icon:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: rgba(204, 164, 59, 0.12);
+}
+
+[data-theme="dark"] .activity-meta-item svg,
+[data-theme="dark"] .room-stat-label svg {
+  color: var(--gold-light);
+}
+
+/* Cards de Salas do Professor */
+[data-theme="dark"] .room-card {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .room-stat {
+  border-color: var(--color-border);
+}
+
+[data-theme="dark"] .room-stat-label {
+  color: var(--color-text-secondary);
+}
+
+[data-theme="dark"] .room-footer {
+  background: var(--color-surface-2);
+  border-color: var(--color-border);
+}
+
+[data-theme="dark"] .room-code {
+  background: var(--color-surface);
+  color: var(--gold);
+  border: 1px solid var(--color-border);
+}
+
+[data-theme="dark"] .room-code:hover {
+  background: rgba(204, 164, 59, 0.15);
+}
+
+/* Sidebar no Dark Mode */
+[data-theme="dark"] .sidebar-nav-icon svg {
+  stroke: currentColor;
+}
+
+[data-theme="dark"] .sidebar-nav-item {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+[data-theme="dark"] .sidebar-nav-item:hover {
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .sidebar-nav-item.active {
+  color: var(--gold);
+}

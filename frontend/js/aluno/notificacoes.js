@@ -47,6 +47,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const count = allNotifications.filter(n => !n.lida).length;
         const badge = document.getElementById('notif-unread-count');
         if (badge) badge.textContent = count;
+        if (window.PushNotificacoes) {
+            window.PushNotificacoes.atualizarSininhoUI(count);
+        }
     };
 
     // ── Show skeleton / list ──────────────────────────────────
@@ -71,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
             list.innerHTML = `
                 <li>
                     <div class="notif-empty">
-                        <div class="notif-empty-icon"><i class="fa-solid fa-party-horn"></i></div>
+                        <div class="notif-empty-icon"><i class="fa-solid fa-bell-slash"></i></div>
                         <h3>Tudo em dia!</h3>
                         <p>${activeFilter === 'todas'
                             ? 'Você não tem notificações no momento.'
@@ -153,4 +156,9 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     loadNotifications();
+
+    // Sincronizar em tempo real quando novas notificações chegarem
+    window.addEventListener('geoeduca:nova-notificacao', () => {
+        loadNotifications();
+    });
 });

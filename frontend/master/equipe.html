@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Equipe GeoEduca | Master Admin</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23cca43b%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><circle cx=%2212%22 cy=%2212%22 r=%2210%22></circle><line x1=%222%22 y1=%2212%22 x2=%2222%22 y2=%2212%22></line><path d=%22M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z%22></path></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="../css/tokens.css" rel="stylesheet" />
+  <link href="../css/sidebar.css" rel="stylesheet" />
+  <style>
+    :root {
+      --background: oklch(0.98 0.01 275);
+      --foreground: oklch(0.16 0.045 275);
+      --card: oklch(1 0 0);
+      --card-muted: oklch(0.96 0.01 275);
+      --primary: #CCA43B;
+      --primary-foreground: #0B0A32;
+      --secondary: oklch(0.95 0.02 273);
+      --muted-foreground: oklch(0.5 0.025 265);
+      --border: oklch(0 0 0 / 12%);
+      --font-display: "Space Grotesk", sans-serif;
+      --font-sans: "Inter", "DM Sans", sans-serif;
+    }
+
+    :root[data-theme="dark"], [data-theme="dark"] {
+      --background: #07061f;
+      --foreground: #f8fafc;
+      --card: #0e0d2d;
+      --card-muted: #15133d;
+      --primary: #CCA43B;
+      --primary-foreground: #0B0A32;
+      --secondary: #1a174a;
+      --muted-foreground: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .layout { display: flex; min-height: 100vh; }
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-width, 240px);
+      padding: 40px;
+      transition: margin-left var(--transition-slow, 0.3s ease);
+      max-width: 1400px;
+    }
+    .sidebar.collapsed ~ .main-content { margin-left: var(--sidebar-width-collapsed, 68px); }
+
+    @media (max-width: 900px) {
+      .main-content, .sidebar.collapsed ~ .main-content {
+        margin-left: 0;
+        padding: 24px 16px;
+        padding-top: 76px;
+      }
+    }
+
+    /* ---- Hero Banner ---- */
+    .hero-banner {
+      background: linear-gradient(135deg, #090826 0%, #100e3f 50%, #191654 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 44px 48px;
+      margin-bottom: 40px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(204, 164, 59, 0.3);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(204, 164, 59, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(204, 164, 59, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(204, 164, 59, 0.4);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 820px;
+      line-height: 1.65;
+    }
+
+    /* ---- Mascote Spotlight Card ---- */
+    .mascote-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 48px;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    @media (max-width: 768px) {
+      .mascote-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .mascote-img-container {
+      width: 100%;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(204, 164, 59, 0.15) 0%, transparent 70%);
+    }
+
+    .mascote-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.25));
+      animation: floatMascot 4s ease-in-out infinite;
+    }
+
+    @keyframes floatMascot {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .mascote-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .mascote-info h3 { justify-content: center; }
+    }
+
+    .mascote-speech {
+      background: var(--card-muted);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      padding: 16px 20px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      color: var(--foreground);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .project-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .project-highlights { justify-content: center; }
+    }
+
+    .highlight-pill {
+      background: var(--secondary);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--foreground);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .highlight-pill i {
+      color: var(--primary);
+    }
+
+    /* ---- Section Header ---- */
+    .section-header {
+      margin-bottom: 28px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--foreground);
+      letter-spacing: -0.01em;
+    }
+
+    .section-subtitle {
+      color: var(--muted-foreground);
+      font-size: 0.95rem;
+    }
+
+    /* ---- Team Grid ---- */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .team-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.25s ease;
+      position: relative;
+    }
+
+    .team-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.2);
+      border-color: var(--primary);
+    }
+
+    /* Member Badge Avatar */
+    .member-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+
+    .member-avatar::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid currentColor;
+      opacity: 0.35;
+    }
+
+    /* Cores das iniciais correspondentes à imagem */
+    .avatar-felix {
+      background: linear-gradient(135deg, #CCA43B 0%, #D97706 100%);
+      color: #CCA43B;
+    }
+    .avatar-felix span { color: #ffffff; }
+
+    .avatar-pietro {
+      background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+      color: #8B5CF6;
+    }
+    .avatar-pietro span { color: #ffffff; }
+
+    .avatar-joaquim {
+      background: linear-gradient(135deg, #EC4899 0%, #BE185D 100%);
+      color: #EC4899;
+    }
+    .avatar-joaquim span { color: #ffffff; }
+
+    .avatar-luiz {
+      background: linear-gradient(135deg, #10B981 0%, #047857 100%);
+      color: #10B981;
+    }
+    .avatar-luiz span { color: #ffffff; }
+
+    .avatar-jesiane {
+      background: linear-gradient(135deg, #F97316 0%, #C2410C 100%);
+      color: #F97316;
+    }
+    .avatar-jesiane span { color: #ffffff; }
+
+    .member-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--foreground);
+      margin-bottom: 6px;
+    }
+
+    .member-role {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      background: var(--secondary);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .member-desc {
+      font-size: 0.86rem;
+      color: var(--muted-foreground);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .member-skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      width: 100%;
+    }
+
+    .skill-tag {
+      font-size: 0.72rem;
+      background: var(--card-muted);
+      color: var(--foreground);
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+
+    /* ---- Metodologia Box ---- */
+    .method-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      margin-top: 24px;
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .method-item {
+      padding: 20px;
+      border-radius: 14px;
+      background: var(--card-muted);
+      border: 1px solid var(--border);
+    }
+
+    .method-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(204, 164, 59, 0.15);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+    }
+
+    .method-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--foreground);
+    }
+
+    .method-desc {
+      font-size: 0.85rem;
+      color: var(--muted-foreground);
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar injected via JS -->
+
+    <main class="main-content">
+      <!-- Hero Banner -->
+      <section class="hero-banner">
+        <div class="hero-tag">
+          <i class="fa-solid fa-graduation-cap"></i> TCC · Trabalho de Conclusão de Curso
+        </div>
+        <h1 class="hero-title">Desenvolvido como Trabalho de Conclusão de Curso</h1>
+        <p class="hero-desc">
+          GeoEduca foi criado com o objetivo de tornar o ensino de Geografia mais dinâmico, interativo e eficiente, combinando tecnologia moderna com metodologias pedagógicas atuais.
+        </p>
+      </section>
+
+      <!-- Mascote Spotlight -->
+      <section class="mascote-card">
+        <div class="mascote-img-container">
+          <img src="../assets/copero.png" alt="Copero - Mascote GeoEduca" class="mascote-img" />
+        </div>
+        <div class="mascote-info">
+          <h3>
+            <i class="fa-solid fa-star"></i> Conheça o Copero!
+          </h3>
+          <div class="mascote-speech">
+            "Olá! Eu sou o <strong>Copero</strong>, o mascote oficial e guia do <strong>GeoEduca</strong>! Minha missão é guiar professores e alunos pelas maravilhas da Geografia — desde os biomas brasileiros até o topo dos vulcões e as placas tectônicas. Conheça abaixo os estudantes e a orientadora que tornaram esse projeto realidade!"
+          </div>
+          <div class="project-highlights">
+            <span class="highlight-pill"><i class="fa-solid fa-gamepad"></i> 13+ Mini-Jogos Educativos</span>
+            <span class="highlight-pill"><i class="fa-solid fa-book-open"></i> Alinhamento com a BNCC</span>
+            <span class="highlight-pill"><i class="fa-solid fa-cubes"></i> Módulos 3D & Simulações</span>
+            <span class="highlight-pill"><i class="fa-solid fa-chart-line"></i> Relatórios em Tempo Real</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Equipe Section -->
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Equipe de Desenvolvimento e Orientação</h2>
+          <p class="section-subtitle">Conheça cada um dos responsáveis pelo planejamento, engenharia e metodologia da plataforma.</p>
+        </div>
+      </div>
+
+      <div class="team-grid">
+        <!-- 1. Félix -->
+        <article class="team-card">
+          <div class="member-avatar avatar-felix">
+            <span>F</span>
+          </div>
+          <h3 class="member-name">Félix</h3>
+          <span class="member-role">Desenvolvedor Full Stack</span>
+          <p class="member-desc">
+            Responsável pela concepção e arquitetura completa de software do GeoEduca. Desenvolveu o backend em Node.js e Express, integrações com Firebase Firestore, APIs RESTful seguras, autenticação com JWT e a orquestração de ponta a ponta com o frontend.
+          </p>
+          <div class="member-skills">
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">Express</span>
+            <span class="skill-tag">Firestore</span>
+            <span class="skill-tag">APIs REST</span>
+            <span class="skill-tag">JWT</span>
+            <span class="skill-tag">Full Stack</span>
+          </div>
+        </article>
+
+        <!-- 2. Pietro -->
+        <article class="team-card">
+          <div class="member-avatar avatar-pietro">
+            <span>P</span>
+          </div>
+          <h3 class="member-name">Pietro</h3>
+          <span class="member-role">Scrum Master</span>
+          <p class="member-desc">
+            Responsável pela coordenação ágil e facilitação do projeto. Atuou no planejamento de sprints, acompanhamento de metas, organização do backlog de entregas e garantia do cumprimento de cronogramas e escopo exigidos pelo Trabalho de Conclusão de Curso.
+          </p>
+          <div class="member-skills">
+            <span class="skill-tag">Scrum</span>
+            <span class="skill-tag">Gestão Ágil</span>
+            <span class="skill-tag">Sprints</span>
+            <span class="skill-tag">Kanban</span>
+            <span class="skill-tag">Planejamento</span>
+          </div>
+        </article>
+
+        <!-- 3. Joaquim -->
+        <article class="team-card">
+          <div class="member-avatar avatar-joaquim">
+            <span>J</span>
+          </div>
+          <h3 class="member-name">Joaquim</h3>
+          <span class="member-role">Desenvolvedor Frontend</span>
+          <p class="member-desc">
+            Responsável pelo desenvolvimento das interfaces gráficas e da experiência do usuário (UI/UX). Programou os layouts responsivos, componentes visuais interativos, mecânicas dos mini-jogos e integração com a identidade visual do GeoEduca.
+          </p>
+          <div class="member-skills">
+            <span class="skill-tag">Frontend</span>
+            <span class="skill-tag">UI / UX</span>
+            <span class="skill-tag">CSS3 / Flexbox</span>
+            <span class="skill-tag">Jogos HTML5</span>
+            <span class="skill-tag">Design System</span>
+          </div>
+        </article>
+
+        <!-- 4. Luiz -->
+        <article class="team-card">
+          <div class="member-avatar avatar-luiz">
+            <span>L</span>
+          </div>
+          <h3 class="member-name">Luiz</h3>
+          <span class="member-role">Tech Lead</span>
+          <p class="member-desc">
+            Responsável pela liderança técnica, diretrizes de arquitetura e qualidade de código. Supervisionou as revisões de código (code reviews), boas práticas de versionamento no Git, integração contínua e a estabilidade técnica de todos os módulos.
+          </p>
+          <div class="member-skills">
+            <span class="skill-tag">Tech Lead</span>
+            <span class="skill-tag">Code Review</span>
+            <span class="skill-tag">Git / GitHub</span>
+            <span class="skill-tag">Padrões de Código</span>
+            <span class="skill-tag">Qualidade</span>
+          </div>
+        </article>
+
+        <!-- 5. Prof.ª Jesiane -->
+        <article class="team-card">
+          <div class="member-avatar avatar-jesiane">
+            <span>J</span>
+          </div>
+          <h3 class="member-name">Prof.ª Jesiane</h3>
+          <span class="member-role">Orientadora Pedagógica</span>
+          <p class="member-desc">
+            Orientadora docente do Trabalho de Conclusão de Curso. Conduziu o embasamento pedagógico da plataforma, validação dos conteúdos de Geografia alinhados à BNCC, critérios avaliativos e a coerência didática das ferramentas para a sala de aula.
+          </p>
+          <div class="member-skills">
+            <span class="skill-tag">Orientação Acadêmica</span>
+            <span class="skill-tag">Geografia</span>
+            <span class="skill-tag">BNCC</span>
+            <span class="skill-tag">Didática</span>
+            <span class="skill-tag">Metodologias Ativas</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Pilares do TCC -->
+      <section class="method-section">
+        <h3 style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 6px; color: var(--foreground);">
+          <i class="fa-solid fa-compass" style="color: var(--primary); margin-right: 8px;"></i> Propósito e Impacto Educacional
+        </h3>
+        <p style="color: var(--muted-foreground); font-size: 0.9rem;">
+          Como o GeoEduca transforma a rotina de escolas, professores e estudantes através de tecnologia acessível.
+        </p>
+
+        <div class="method-grid">
+          <div class="method-item">
+            <div class="method-icon"><i class="fa-solid fa-gamepad"></i></div>
+            <h4 class="method-title">Gamificação Efetiva</h4>
+            <p class="method-desc">Transforma temas complexos de Geografia em desafios interativos que estimulam a curiosidade, o raciocínio espacial e a retenção do aprendizado.</p>
+          </div>
+          <div class="method-item">
+            <div class="method-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+            <h4 class="method-title">Apoio Real ao Professor</h4>
+            <p class="method-desc">Relatórios detalhados por turma e aluno, provas geradas com facilidade, banco de questões e correção rápida para otimizar o tempo pedagógico.</p>
+          </div>
+          <div class="method-item">
+            <div class="method-icon"><i class="fa-solid fa-layer-group"></i></div>
+            <h4 class="method-title">Tecnologia Acessível</h4>
+            <p class="method-desc">Arquitetura web responsiva com transições velozes e suporte a qualquer dispositivo, permitindo o uso em laboratórios escolares ou em celulares.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/theme.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/sidebar.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof Theme !== 'undefined' && Theme.init) Theme.init();
+
+      const user = Auth.requireAuth('master');
+      if (!user) return;
+
+      // Injeta a Sidebar do Master
+      document.querySelector('.layout').insertAdjacentHTML('afterbegin', buildMasterSidebar('../'));
+      if (typeof Sidebar !== 'undefined' && Sidebar.init) Sidebar.init();
+
+      // Handlers de tema e logout
+      const themeBtn = document.querySelector('[data-action="toggle-theme"]');
+      if (themeBtn) themeBtn.addEventListener('click', () => Theme.toggle());
+      const logoutBtn = document.querySelector('[data-action="logout"]');
+      if (logoutBtn) logoutBtn.addEventListener('click', () => Auth.logout());
+    });
+  </script>
+</body>
+</html>

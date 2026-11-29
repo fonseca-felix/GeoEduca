@@ -53,10 +53,15 @@
       font-size: 1.25rem;
       flex-shrink: 0;
     }
-    .type-video    { background: #fee2e2; }
-    .type-infografico { background: #e0e7ff; }
-    .type-site     { background: #d1fae5; }
-    .type-tarefa   { background: #fef3c7; }
+    .type-video       { background: rgba(220, 38, 38, 0.12); color: #dc2626; }
+    .type-infografico { background: rgba(67, 56, 202, 0.12); color: #4338ca; }
+    .type-site        { background: rgba(5, 150, 105, 0.12); color: #059669; }
+    .type-tarefa      { background: rgba(217, 119, 6, 0.12); color: #d97706; }
+
+    [data-theme="dark"] .type-video       { background: rgba(239, 68, 68, 0.22); color: #f87171; }
+    [data-theme="dark"] .type-infografico { background: rgba(99, 102, 241, 0.22); color: #a5b4fc; }
+    [data-theme="dark"] .type-site        { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+    [data-theme="dark"] .type-tarefa      { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
 
     .activity-card-info { flex: 1; min-width: 0; }
     .activity-card-title {
@@ -80,10 +85,15 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
-    .badge-video       { background: #fee2e2; color: #dc2626; }
-    .badge-infografico { background: #e0e7ff; color: #4338ca; }
-    .badge-site        { background: #d1fae5; color: #059669; }
-    .badge-tarefa      { background: #fef3c7; color: #d97706; }
+    .badge-video       { background: rgba(220, 38, 38, 0.12); color: #dc2626; }
+    .badge-infografico { background: rgba(67, 56, 202, 0.12); color: #4338ca; }
+    .badge-site        { background: rgba(5, 150, 105, 0.12); color: #059669; }
+    .badge-tarefa      { background: rgba(217, 119, 6, 0.12); color: #d97706; }
+
+    [data-theme="dark"] .badge-video       { background: rgba(239, 68, 68, 0.22); color: #f87171; }
+    [data-theme="dark"] .badge-infografico { background: rgba(99, 102, 241, 0.22); color: #a5b4fc; }
+    [data-theme="dark"] .badge-site        { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+    [data-theme="dark"] .badge-tarefa      { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
 
     .activity-card-body { padding: 1rem 1.5rem; flex: 1; }
     .activity-desc {
@@ -109,6 +119,7 @@
       color: var(--text-muted, #6b7280);
     }
     .activity-meta-item svg { flex-shrink: 0; }
+    [data-theme="dark"] .activity-meta-item svg { color: var(--gold-light); }
     .date-overdue { color: #dc2626 !important; font-weight: 600; }
 
     .activity-card-footer {
@@ -129,6 +140,8 @@
       transition: all 0.2s;
     }
     .btn-icon-sm:hover { background: #fee2e2; border-color: #fca5a5; color: #dc2626; }
+    [data-theme="dark"] .btn-icon-sm { color: var(--color-text-secondary); }
+    [data-theme="dark"] .btn-icon-sm:hover { background: rgba(239, 68, 68, 0.2); border-color: #ef4444; color: #f87171; }
 
     /* ── Barra de filtros ──────────────────────────── */
     .filter-bar {
@@ -457,6 +470,74 @@
       <button type="button" class="btn btn-outline" onclick="Modal.close('modal-atividade')">Cancelar</button>
       <button type="button" class="btn btn-primary" id="btnSalvar" onclick="submitAtividade()">
         Criar Atividade
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Enviar Atividade para Alunos / Sala -->
+<div class="modal-overlay" id="modal-send-act">
+  <div class="modal-content" style="max-width: 720px; width: 95%; display: flex; flex-direction: column; min-height: 480px; max-height: 90vh; overflow: visible !important;">
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title">Enviar Atividade</h2>
+        <p style="font-size: 0.85rem; color: var(--color-text-muted, #64748b); margin: 2px 0 0;" id="send-act-subtitle">Selecione para onde deseja enviar esta atividade.</p>
+      </div>
+      <button class="btn-close" onclick="Modal.close('modal-send-act')">&times;</button>
+    </div>
+    <div class="modal-body" style="overflow-y: visible !important; flex: 1; padding: 1.5rem;">
+      <div class="form-group">
+        <label class="form-label">Destino do Envio</label>
+        <div style="display:flex; gap:1.5rem; flex-wrap:wrap; margin-bottom: 0.75rem;">
+          <label style="display:flex; gap:0.5rem; align-items:center; cursor: pointer; font-weight: 500;">
+            <input type="radio" name="sendActTargetType" value="sala" checked />
+            Sala inteira
+          </label>
+          <label style="display:flex; gap:0.5rem; align-items:center; cursor: pointer; font-weight: 500;">
+            <input type="radio" name="sendActTargetType" value="alunos" />
+            Alunos (um ou vários)
+          </label>
+        </div>
+      </div>
+
+      <div id="sendActSalaBlock" style="min-height: 180px; padding-bottom: 1.5rem;">
+        <div class="form-group">
+          <label class="form-label">Selecione a Sala <span>*</span></label>
+          <div class="custom-select-wrapper" id="custom-select-send-act-sala">
+            <div class="custom-select form-control" id="custom-select-send-act-sala-display" tabindex="0">
+              <span id="custom-select-send-act-sala-text">Selecione a sala...</span>
+              <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-left: 10px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </div>
+            <div class="custom-select-options" id="custom-select-send-act-sala-options">
+              <!-- Injetado via JS -->
+            </div>
+          </div>
+          <input type="hidden" id="sendActSalaSelect" value="" />
+        </div>
+      </div>
+
+      <div id="sendActAlunosBlock" style="display:none;">
+        <div class="form-group">
+          <label class="form-label">Selecione os Alunos <span>*</span></label>
+          <div style="margin-bottom: 0.5rem; position: relative;">
+            <i class="fa-solid fa-search" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #9ca3af;"></i>
+            <input type="text" id="sendActSearchInput" class="form-control" placeholder="Buscar aluno por nome..." style="padding-left: 36px; border-radius: 8px; width: 100%; border: 1px solid #d1d5db;" onkeyup="filterSendActStudents()" />
+          </div>
+          <div id="sendActAlunosList" style="max-height: 240px; overflow:auto; padding:0.75rem; border:1px solid #e5e7eb; border-radius: 10px; background:#fff;">
+            <div style="color:#6b7280;">Carregando alunos...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="sendActDataLimite">Data Limite de Entrega (opcional)</label>
+        <input type="date" id="sendActDataLimite" class="form-control" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" onclick="Modal.close('modal-send-act')">Cancelar</button>
+      <button type="button" class="btn btn-primary" id="btnSendActConfirm">
+        <i class="fa-solid fa-paper-plane" style="margin-right: 5px;"></i> Enviar Atividade
       </button>
     </div>
   </div>

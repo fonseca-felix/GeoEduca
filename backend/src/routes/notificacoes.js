@@ -12,7 +12,6 @@ router.get('/', authenticateToken, requireAluno, async (req, res) => {
         const notificacoesRef = db.collection('notificacoes');
         const snapshot = await notificacoesRef
             .where('alunoId', '==', alunoId)
-            .orderBy('data', 'desc')
             .get();
 
         const notificacoes = [];
@@ -27,6 +26,9 @@ router.get('/', authenticateToken, requireAluno, async (req, res) => {
                 data: data.data
             });
         });
+
+        // Ordenar em memória para evitar dependência de índice composto no Firestore
+        notificacoes.sort((a, b) => new Date(b.data || 0) - new Date(a.data || 0));
 
         res.json(notificacoes);
     } catch (error) {
@@ -50,6 +52,30 @@ router.get('/nao-lidas/count', authenticateToken, requireAluno, async (req, res)
     } catch (error) {
         console.error(error);
         res.status(500).json({ error: 'Erro ao contar notificações não lidas' });
+    }
+});
+
+// POST - Criar notificação de teste ou aviso para o aluno logado
+router.post('/teste', authenticateToken, requireAluno, async (req, res) => {
+    try {
+        const alunoId = req.user.id;
+        const { titulo, mensagem, tipo } = req.body;
+
+        const novaNotificacao = {
+            alunoId,
+            titulo: titulo || 'Notificação de Teste GeoEduca',
+            mensagem: mensagem || 'Sistema de notificações sincronizadas operando normalmente.',
+            tipo: tipo || 'atividade',
+            lida: false,
+            data: new Date().toISOString()
+        };
+
+        const docRef = await db.collection('notificacoes').add(novaNotificacao);
+
+        res.status(201).json({ id: docRef.id, ...novaNotificacao });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: 'Erro ao criar notificação de teste' });
     }
 });
 

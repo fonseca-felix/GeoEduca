@@ -122,10 +122,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   ];
 
-    const difCor = {
-    'Fácil':  { bg: 'var(--color-success-light)', c: 'var(--color-success)', b: 'rgba(39,103,73,.3)' },
-    'Médio':  { bg: 'var(--color-warning-light)', c: 'var(--color-warning)', b: 'rgba(214,158,46,.3)' },
-    'Difícil':{ bg: 'var(--color-danger-light)',  c: 'var(--color-danger)',  b: 'rgba(197,48,48,.3)' }
+  const difCor = {
+    'Fácil':  { bg: 'rgba(39, 103, 73, 0.88)', c: '#68d391', b: 'rgba(72, 187, 120, 0.45)' },
+    'Médio':  { bg: 'rgba(180, 83, 9, 0.88)', c: '#f6ad55', b: 'rgba(246, 173, 85, 0.45)' },
+    'Difícil':{ bg: 'rgba(155, 28, 28, 0.88)', c: '#feb2b2', b: 'rgba(254, 178, 178, 0.45)' }
   };
 
   function pontosJogosLocal(nomeAluno) {
@@ -147,29 +147,31 @@ document.addEventListener('DOMContentLoaded', () => {
         ? `<img src="${g.image}" alt="${g.title}" class="game-thumb-img" loading="lazy" decoding="async" />`
         : `<div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
             font-size:48px;color:rgba(255,255,255,0.95);filter:drop-shadow(0 4px 12px rgba(0,0,0,.3))">${g.icon}</div>`;
-      const thumbStyle = g.image ? '' : `background: ${g.gradient};`;
+      const thumbStyle = `background: ${g.gradient || 'linear-gradient(135deg, #0b0a32 0%, #1e1b4b 100%)'};`;
 
       return `
         <div class="game-card" onclick="playGame(${g.id}, '${g.title.replace(/'/g, "\\'")}')" tabindex="0"
           onkeydown="if(event.key==='Enter')playGame(${g.id},'${g.title.replace(/'/g, "\\'")}')">
-          <div class="game-thumb ${g.image ? 'has-image' : ''}" style="${thumbStyle}">
+          <div class="game-thumb" style="${thumbStyle}">
             ${thumbContent}
             <div class="game-thumb-overlay">
               <span class="game-category">${g.category}</span>
+              <span class="game-difficulty-badge" style="background:${d.bg};color:${d.c};border-color:${d.b};">
+                <span class="diff-dot" style="background:${d.c}"></span>
+                ${g.dificuldade}
+              </span>
             </div>
           </div>
           <div class="game-info">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
-                background:${d.bg};color:${d.c};border:1px solid ${d.b};
-                padding:2px 8px;border-radius:var(--radius-sm)"><i class="fa-solid fa-layer-group" style="margin-right:4px;opacity:0.8"></i>${g.dificuldade}</span>
-              <span style="font-size:11px;color:var(--color-text-muted);font-weight:600"><i class="fa-regular fa-clock" style="margin-right:4px"></i>${g.tempoMedio}</span>
-            </div>
-            <h3 class="game-title">${g.title}</h3>
+            <h3 class="game-title" title="${g.title}">${g.title}</h3>
             <p class="game-desc">${g.desc}</p>
             <div class="game-footer">
-              <span style="font-size:12px;color:var(--color-text-muted);">Jogo educativo</span>
+              <div class="game-badge-type">
+                <i class="fa-solid fa-gamepad"></i>
+                <span>Desafio</span>
+              </div>
               <button class="play-btn" aria-label="Jogar ${g.title}">
+                <span>Jogar</span>
                 <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
               </button>
             </div>

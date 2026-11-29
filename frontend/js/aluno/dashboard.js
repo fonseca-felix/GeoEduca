@@ -83,30 +83,43 @@ document.addEventListener('DOMContentLoaded', () => {
             const gamesContainer = document.getElementById('student-games');
             if (allItems.length === 0) {
                 gamesContainer.innerHTML = `
-                    <div style="grid-column: 1/-1; padding: 32px; text-align: center; background: var(--color-surface-2); border-radius: 12px; color: var(--color-text-muted);">
-                        Nenhuma atividade pendente no momento.
+                    <div style="grid-column: 1/-1; padding: 48px 24px; text-align: center; background: var(--color-surface); border: 1.5px dashed var(--color-border); border-radius: 18px; box-shadow: 0 1px 3px rgba(11,10,50,0.02);">
+                        <div style="width: 54px; height: 54px; margin: 0 auto 14px; border-radius: 16px; background: rgba(39, 103, 73, 0.1); color: #276749; display: flex; align-items: center; justify-content: center; font-size: 24px;">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <h4 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--color-text-primary); margin-bottom: 6px;">Tudo em dia por aqui!</h4>
+                        <p style="font-size: 0.875rem; color: var(--color-text-muted); max-width: 360px; margin: 0 auto; line-height: 1.5;">Você não tem nenhuma tarefa ou avaliação pendente no momento. Que tal explorar os jogos ou treinar na Rota 27?</p>
                     </div>
                 `;
             } else {
-                gamesContainer.innerHTML = allItems.map(g => `
-                    <div class="card card-hover" style="display:flex; flex-direction:column; transition: transform 0.2s;">
-                        <div class="card-body" style="flex:1; display:flex; flex-direction:column;">
-                            <div style="display:flex; justify-content:space-between; margin-bottom:12px; align-items:center;">
-                                <div style="display:flex; align-items:center; gap:8px;">
-                                    <span style="font-size:20px;">${g.icon}</span>
-                                    <span style="font-size:12px; font-weight:600; color:var(--color-text-secondary); text-transform:uppercase;">${g.type}</span>
-                                </div>
-                                <span style="font-size:10px; padding: 4px 8px; border-radius: 4px; font-weight: 800; background-color: #fcf8ee; color: #b78a38; border: 1px solid #e8d7ab; text-transform: uppercase; letter-spacing: 0.05em;">${g.deadline}</span>
-                            </div>
-                            <h4 style="font-size:18px; margin-bottom:8px;">${g.title}</h4>
-                            <div style="margin-top:auto; padding-top:16px;">
-                                <a href="${g.link}" ${g.link !== '#' && !g.link.startsWith('/') ? 'target="_blank"' : ''} class="btn" style="width:100%; display:flex; justify-content:center; text-decoration:none; background-color: var(--color-surface-2, #f1f5f9); color: var(--color-text-primary, #0369a1); font-weight: 600; border: none; padding: 12px; border-radius: 8px;">
-                                    Visualizar / Responder
-                                </a>
-                            </div>
+                gamesContainer.innerHTML = allItems.map(g => {
+                    const tLower = (g.type || '').toLowerCase();
+                    const typeClass = tLower.includes('quiz') ? 'type-quiz' :
+                                      tLower.includes('prova') ? 'type-prova' :
+                                      tLower.includes('vídeo') || tLower.includes('video') ? 'type-video' :
+                                      tLower.includes('info') ? 'type-infografico' :
+                                      tLower.includes('site') ? 'type-site' : 'type-tarefa';
+
+                    return `
+                    <div class="activity-card-item">
+                        <div class="activity-top-row">
+                            <span class="activity-type-pill ${typeClass}">
+                                ${g.icon} ${g.type}
+                            </span>
+                            <span class="activity-deadline-pill">
+                                <i class="fa-regular fa-calendar-check"></i> ${g.deadline}
+                            </span>
+                        </div>
+                        <h4 class="activity-card-title">${g.title}</h4>
+                        <div class="activity-card-btn">
+                            <a href="${g.link}" ${g.link !== '#' && !g.link.startsWith('/') ? 'target="_blank"' : ''} class="activity-btn-action">
+                                <span>Acessar Tarefa</span>
+                                <i class="fa-solid fa-arrow-right" style="font-size: 11px;"></i>
+                            </a>
                         </div>
                     </div>
-                `).join('');
+                    `;
+                }).join('');
             }
         } catch (e) {
             console.error('Erro ao carregar dashboard', e);

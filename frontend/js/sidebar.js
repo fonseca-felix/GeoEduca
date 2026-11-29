@@ -172,9 +172,15 @@ function buildAlunoSidebar(basePath = '../') {
         <span class="sidebar-nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></span>
         <span class="sidebar-nav-text">Níveis & Títulos</span>
       </a>
-      <a class="sidebar-nav-item" href="${basePath}aluno/notificacoes.html" data-tooltip="Notificações">
-        <span class="sidebar-nav-icon">${NAV_ICONS.notificacoes}</span>
-        <span class="sidebar-nav-text">Notificações</span>
+      <a class="sidebar-nav-item" href="${basePath}aluno/notificacoes.html" data-tooltip="Notificações" id="nav-aluno-notificacoes">
+        <span class="sidebar-nav-icon" style="position:relative;">
+          ${NAV_ICONS.notificacoes}
+          <span class="sidebar-badge" id="notification-badge" style="display:none;">0</span>
+        </span>
+        <span class="sidebar-nav-text" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
+          <span>Notificações</span>
+          <span class="sidebar-text-badge" id="notification-text-badge" style="display:none;">0</span>
+        </span>
       </a>
 
       <a class="sidebar-nav-item" href="${basePath}aluno/perfil.html" data-tooltip="Meu Perfil">
@@ -237,6 +243,7 @@ function buildAlunoSidebar(basePath = '../') {
     </button>
   </aside>`;
 }
+
 function buildEscolaSidebar(basePath = '../') {
   const resolvedBase = (basePath && basePath.endsWith('/')) ? basePath : '../';
   const currentPath = (typeof window !== 'undefined' && window.location) ? window.location.pathname : '';
@@ -295,6 +302,7 @@ function buildMasterSidebar(basePath = '../') {
   const currentPath = (typeof window !== 'undefined' && window.location) ? window.location.pathname : '';
   const isDash = currentPath.endsWith('dashboard.html');
   const isEscolas = currentPath.endsWith('escolas.html');
+  const isEquipe = currentPath.endsWith('equipe.html');
 
   return `
   <aside class="sidebar" id="sidebar">
@@ -324,6 +332,10 @@ function buildMasterSidebar(basePath = '../') {
         <span class="sidebar-nav-icon">${NAV_ICONS.escolas}</span>
         <span class="sidebar-nav-text">Escolas</span>
       </a>
+      <a class="sidebar-nav-item ${isEquipe ? 'active' : ''}" href="${resolvedBase}master/equipe.html" data-tooltip="Equipe GeoEduca">
+        <span class="sidebar-nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <span class="sidebar-nav-text">Equipe GeoEduca</span>
+      </a>
     </nav>
 
     <div class="sidebar-footer">
@@ -342,3 +354,21 @@ function buildMasterSidebar(basePath = '../') {
     </button>
   </aside>`;
 }
+
+// Auto-carregar push.js para alunos se ainda não carregado
+if (typeof window !== 'undefined') {
+  document.addEventListener('DOMContentLoaded', () => {
+    try {
+      const user = (typeof Auth !== 'undefined' && Auth.getUser) ? Auth.getUser() : null;
+      if (user && user.tipo === 'aluno' && !window.PushNotificacoes) {
+        const script = document.createElement('script');
+        const prefix = window.location.pathname.includes('/aluno/') ? '../js/aluno/push.js' : 'js/aluno/push.js';
+        script.src = prefix;
+        document.body.appendChild(script);
+      }
+    } catch (e) {
+      console.warn('Erro ao inicializar push notifications da sidebar', e);
+    }
+  });
+}
+

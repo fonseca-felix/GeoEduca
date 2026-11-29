@@ -6,20 +6,29 @@ const { getAlunoDocsByIds, normalizeAlunoIds, getAlunoDocsBySalaId } = require('
 const router = express.Router();
 
 async function notificarAlunos(alunoIds, titulo, tipo = 'atividade') {
+    if (!alunoIds || !alunoIds.length) return;
     const titulos = {
         atividade: 'Nova atividade disponível!',
         quiz: 'Quiz disponível',
         prova: 'Prova disponível'
     };
-    for (const alunoId of alunoIds) {
-        await db.collection('notificacoes').add({
-            alunoId,
-            titulo: titulos[tipo] || 'Nova atividade disponível!',
-            mensagem: `A atividade "${titulo}" foi disponibilizada para você.`,
-            tipo,
-            lida: false,
-            data: new Date().toISOString()
-        });
+    try {
+        const batch = db.batch();
+        const now = new Date().toISOString();
+        for (const alunoId of alunoIds) {
+            const notifRef = db.collection('notificacoes').doc();
+            batch.set(notifRef, {
+                alunoId,
+                titulo: titulos[tipo] || 'Nova atividade disponível!',
+                mensagem: `A atividade "${titulo}" foi disponibilizada para você.`,
+                tipo,
+                lida: false,
+                data: now
+            });
+        }
+        await batch.commit();
+    } catch (err) {
+        console.error('Erro ao notificar alunos:', err);
     }
 }
 
