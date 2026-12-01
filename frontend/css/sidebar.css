@@ -127,7 +127,17 @@
   font-family: var(--font-display);
   flex-shrink: 0;
   letter-spacing: 0.02em;
+  overflow: hidden;
   transition: all var(--transition-fast);
+}
+
+.sidebar-user-avatar img.geo-avatar-img,
+.avatar img.geo-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
 }
 
 .sidebar.collapsed .sidebar-user-avatar {

@@ -64,7 +64,7 @@ app.use(express.static(frontendPath, {
         if (/\.(webp|png|jpg|jpeg|gif|svg|woff2?|ttf|eot)$/i.test(filePath)) {
             res.setHeader('Cache-Control', 'public, max-age=604800, immutable'); // 7 dias para imagens e fontes
         } else if (/\.(css|js)$/i.test(filePath)) {
-            res.setHeader('Cache-Control', 'public, max-age=86400'); // 1 dia para CSS/JS
+            res.setHeader('Cache-Control', 'no-cache'); // Revalida via ETag para evitar JS/CSS desatualizado
         } else if (/\.html$/i.test(filePath)) {
             res.setHeader('Cache-Control', 'no-cache'); // HTML sempre verifica atualizações
         }

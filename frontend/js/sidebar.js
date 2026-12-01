@@ -140,6 +140,16 @@ function buildProfessorSidebar(basePath = '../') {
 }
 
 function buildAlunoSidebar(basePath = '../') {
+  let initialAvatarHtml = 'AB';
+  let initialAvatarStyle = '';
+  try {
+    const storedUser = (typeof Auth !== 'undefined' && Auth.getUser) ? Auth.getUser() : JSON.parse(localStorage.getItem('geo_user') || 'null');
+    if (storedUser && typeof AvatarSystem !== 'undefined' && AvatarSystem.renderHtml) {
+      initialAvatarHtml = AvatarSystem.renderHtml(storedUser.iconeAtual, storedUser.nome, { basePath });
+      initialAvatarStyle = 'style="border-radius:50%;overflow:hidden;padding:0;"';
+    }
+  } catch (e) { /* fallback */ }
+
   return `
   <aside class="sidebar" id="sidebar">
     <a class="sidebar-brand" href="${basePath}aluno/dashboard.html" aria-label="GeoEduca - Dashboard">
@@ -151,7 +161,7 @@ function buildAlunoSidebar(basePath = '../') {
     </a>
 
     <div class="sidebar-user">
-      <div class="sidebar-user-avatar" id="sidebar-user-avatar">AB</div>
+      <div class="sidebar-user-avatar" id="sidebar-user-avatar" ${initialAvatarStyle}>${initialAvatarHtml}</div>
       <div class="sidebar-user-info">
         <div class="sidebar-user-name" id="sidebar-user-name">Carregando...</div>
         <div class="sidebar-user-role" id="sidebar-user-role">Aluno</div>

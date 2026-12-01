@@ -400,11 +400,13 @@ const AvatarSystem = {
   getBasePath() {
     const script = document.querySelector('script[src*="js/ui.js"]');
     if (script) {
-      const src = script.getAttribute('src') || '';
+      const src = (script.getAttribute('src') || '').split('?')[0];
       const idx = src.indexOf('js/ui.js');
       if (idx >= 0) return src.slice(0, idx);
     }
-    return '../';
+    const p = window.location.pathname || '';
+    if (/\/(aluno|professor|escola|master)\//.test(p)) return '../';
+    return './';
   },
 
   getLetterFile(nome) {
@@ -437,13 +439,14 @@ const AvatarSystem = {
   renderHtml(iconeAtual, nome, opts = {}) {
     const url = this.resolveUrl(iconeAtual, nome, opts.basePath);
     const alt = String(opts.alt || (nome ? `Avatar de ${nome}` : 'Avatar')).replace(/"/g, '&quot;');
+    const initials = (typeof Auth !== 'undefined' && Auth.getInitials) ? Auth.getInitials(nome || 'U') : String(nome || 'U').charAt(0).toUpperCase();
     if (url) {
-      return `<img src="${url}" alt="${alt}" class="geo-avatar-img" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;" loading="lazy" decoding="async" />`;
+      return `<img src="${url}" alt="${alt}" class="geo-avatar-img" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;" decoding="async" onerror="this.replaceWith(document.createTextNode('${initials.replace(/'/g, '')}'))" />`;
     }
     if (iconeAtual) {
       return `<i class="${iconeAtual}" style="font-size:1.2rem;"></i>`;
     }
-    return Auth.getInitials(nome || 'U');
+    return initials;
   }
 };
 window.AvatarSystem = AvatarSystem;
