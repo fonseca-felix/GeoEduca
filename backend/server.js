@@ -6,6 +6,8 @@ const rateLimit = require('express-rate-limit');
 const dotenv = require('dotenv');
 const path = require('path');
 
+dotenv.config({ path: path.join(__dirname, '.env') });
+dotenv.config({ path: path.join(__dirname, '..', '.env') });
 dotenv.config();
 
 const app = express();
@@ -322,11 +324,24 @@ async function startServer() {
         console.error('⚠️ Aviso: Erro ao inicializar Firestore (pode ser limite de cota). O servidor continuará rodando, mas o banco pode estar indisponível:', error.message);
     }
 
-    const PORT = process.env.PORT || 3000;
-    app.listen(PORT, () => {
-        console.log(`🚀 Servidor rodando na porta ${PORT}`);
-        console.log(`📝 API e Frontend disponíveis em http://localhost:${PORT}`);
-    });
+    const initialPort = parseInt(process.env.PORT, 10) || 3001;
+    function tryListen(port, attemptsLeft = 5) {
+        const server = app.listen(port, () => {
+            console.log(`🚀 Servidor rodando na porta ${port}`);
+            console.log(`📝 API e Frontend disponíveis em http://localhost:${port}`);
+        });
+
+        server.on('error', (err) => {
+            if (err.code === 'EADDRINUSE' && attemptsLeft > 0) {
+                console.warn(`⚠️ Porta ${port} ocupada. Tentando porta ${port + 1}...`);
+                tryListen(port + 1, attemptsLeft - 1);
+            } else {
+                console.error('❌ Erro fatal ao iniciar servidor:', err.message);
+            }
+        });
+    }
+
+    tryListen(initialPort);
 }
 
 startServer();

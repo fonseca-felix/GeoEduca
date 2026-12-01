@@ -16,39 +16,45 @@
   <link rel="stylesheet" href="../css/darkmode.css" />
 
   <style>
-    /* ── Hero Card ───────────────────────────────────────── */
+    /* ── Hero Card (Premium Cartographic) ───────────────── */
     .dash-hero {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1a1960 100%);
+      background: linear-gradient(135deg, #07061f 0%, #0B0A32 45%, #15144a 100%);
       color: #fff;
-      border-radius: var(--radius-xl);
-      padding: 36px 40px;
+      border-radius: 20px;
+      padding: 38px 42px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 20px 48px rgba(11,10,50,.28);
+      border: 1px solid rgba(204, 164, 59, 0.22);
+      box-shadow: 0 16px 40px -8px rgba(11, 10, 50, 0.35), 0 4px 12px rgba(11, 10, 50, 0.15);
     }
 
+    /* Ambient lighting & subtle cartographic grid */
     .dash-hero::before {
       content: '';
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse 60% 80% at 90% 50%, rgba(204,164,59,.12) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 60% at 10% 0%,  rgba(255,255,255,.06) 0%, transparent 60%);
+        radial-gradient(circle at 85% 20%, rgba(204, 164, 59, 0.18) 0%, transparent 55%),
+        radial-gradient(circle at 10% 85%, rgba(35, 59, 11, 0.25) 0%, transparent 50%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 40px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 40px);
       pointer-events: none;
     }
 
+    /* Watermark Globe / Compass Rose */
     .dash-hero::after {
-      content: '\f0ac';
-      font-family: "Font Awesome 6 Free";
-      font-weight: 900;
+      content: '';
       position: absolute;
-      right: -16px;
-      bottom: -32px;
-      font-size: 160px;
-      opacity: .07;
-      transform: rotate(-12deg);
+      right: -25px;
+      bottom: -40px;
+      width: 260px;
+      height: 260px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cca43b' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cline x1='2' y1='12' x2='22' y2='12'%3E%3C/line%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-size: contain;
+      opacity: 0.08;
+      transform: rotate(-10deg);
       pointer-events: none;
-      user-select: none;
     }
 
     .dash-hero-content {
@@ -58,113 +64,120 @@
 
     .dash-hero-greeting {
       font-family: var(--font-display);
-      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-size: clamp(1.6rem, 3.2vw, 2.15rem);
       font-weight: 700;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.03em;
       margin-bottom: 8px;
       line-height: 1.2;
     }
 
     .dash-hero-greeting span {
-      color: var(--gold);
+      color: var(--gold-light);
+      text-shadow: 0 0 20px rgba(204, 164, 59, 0.35);
     }
 
     .dash-hero-sub {
       font-size: var(--text-base);
-      opacity: .82;
-      max-width: 520px;
-      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 540px;
+      line-height: 1.6;
+      font-weight: 400;
     }
 
     .dash-hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      margin-top: 20px;
-      background: rgba(204,164,59,.18);
-      border: 1px solid rgba(204,164,59,.35);
+      gap: 8px;
+      margin-top: 22px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(204, 164, 59, 0.35);
       color: var(--gold-light);
-      padding: 6px 14px;
+      padding: 6px 16px;
       border-radius: var(--radius-full);
-      font-size: var(--text-sm);
+      font-size: var(--text-xs);
       font-weight: 600;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
 
     .dash-hero-badge svg {
       width: 14px;
       height: 14px;
+      color: var(--gold);
     }
 
-    /* ── Quick Stats Row ─────────────────────────────────── */
+    /* ── Quick Stats Row (Monolithic Cards) ──────────────── */
     .dash-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 18px;
     }
 
     .dash-stat {
       background: var(--color-surface);
       border: 1px solid var(--color-border);
-      border-radius: var(--radius-lg);
-      padding: 20px 24px;
+      border-radius: 16px;
+      padding: 22px 24px;
       display: flex;
       align-items: center;
-      gap: 16px;
-      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+      gap: 18px;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), 
+                  box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.2s ease;
       position: relative;
-      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(11, 10, 50, 0.04), 0 6px 16px -2px rgba(11, 10, 50, 0.04);
     }
-
-    .dash-stat::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      border-radius: var(--radius-full) var(--radius-full) 0 0;
-    }
-
-    .dash-stat.gold::before  { background: var(--gold); }
-    .dash-stat.navy::before  { background: var(--navy); }
-    .dash-stat.forest::before { background: #4ade80; }
 
     .dash-stat:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px -4px rgba(11, 10, 50, 0.09), 0 4px 10px rgba(11, 10, 50, 0.04);
+      border-color: rgba(204, 164, 59, 0.35);
     }
 
     .dash-stat-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: var(--radius-lg);
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       font-size: 20px;
+      transition: transform 0.2s ease;
     }
 
-    .dash-stat-icon.gold   { background: rgba(204,164,59,.12); }
-    .dash-stat-icon.navy   { background: rgba(11,10,50,.08); }
-    .dash-stat-icon.forest { background: rgba(74,222,128,.1); }
+    .dash-stat:hover .dash-stat-icon {
+      transform: scale(1.05);
+    }
+
+    .dash-stat-icon.gold   { background: rgba(204, 164, 59, 0.12); color: var(--gold); }
+    .dash-stat-icon.navy   { background: rgba(11, 10, 50, 0.08); color: var(--navy-light); }
+    .dash-stat-icon.forest { background: rgba(39, 103, 73, 0.12); color: #276749; }
+
+    [data-theme="dark"] .dash-stat-icon.navy   { background: rgba(204, 164, 59, 0.15); color: var(--gold-light); }
+    [data-theme="dark"] .dash-stat-icon.forest { background: rgba(74, 222, 128, 0.12); color: #4ade80; }
 
     .dash-stat-body { flex: 1; min-width: 0; }
 
     .dash-stat-value {
       font-family: var(--font-display);
-      font-size: var(--text-2xl);
+      font-size: 1.85rem;
       font-weight: 700;
       color: var(--color-text-primary);
       letter-spacing: -0.03em;
       line-height: 1.1;
+      font-feature-settings: 'tnum';
     }
 
     .dash-stat-label {
-      font-size: var(--text-xs);
-      font-weight: 600;
+      font-size: 0.72rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: .07em;
+      letter-spacing: 0.08em;
       color: var(--color-text-muted);
-      margin-top: 3px;
+      margin-top: 4px;
     }
 
     /* ── Section Title ───────────────────────────────────── */
@@ -172,206 +185,393 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .section-title {
       font-family: var(--font-display);
-      font-size: var(--text-base);
-      font-weight: 600;
+      font-size: 1.125rem;
+      font-weight: 700;
       color: var(--color-text-primary);
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .section-link {
       font-size: var(--text-sm);
       font-weight: 600;
-      color: var(--gold-dark);
-      transition: color var(--transition-fast);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color var(--transition-fast), transform var(--transition-fast);
     }
 
-    .section-link:hover { color: var(--gold); }
+    .section-link:hover { 
+      color: var(--gold-dark); 
+      transform: translateX(2px);
+    }
 
     /* ── Activity Cards (injected by JS) ─────────────────── */
     #student-games {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
     }
 
-    /* ── Profile Card ────────────────────────────────────── */
-    .profile-card {
+    /* Activity Card Styling */
+    .activity-card-item {
       background: var(--color-surface);
       border: 1px solid var(--color-border);
-      border-radius: var(--radius-xl);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 1px 3px rgba(11, 10, 50, 0.03), 0 4px 12px rgba(11, 10, 50, 0.04);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+                  box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+                  border-color 0.2s ease;
+      position: relative;
+    }
+
+    .activity-card-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px -4px rgba(11, 10, 50, 0.10);
+      border-color: rgba(204, 164, 59, 0.35);
+    }
+
+    .activity-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .activity-type-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+    }
+
+    .activity-type-pill.type-video {
+      background: rgba(139, 92, 246, 0.1);
+      color: #7c3aed;
+    }
+    .activity-type-pill.type-infografico {
+      background: rgba(2, 132, 199, 0.1);
+      color: #0284c7;
+    }
+    .activity-type-pill.type-site {
+      background: rgba(13, 148, 136, 0.1);
+      color: #0d9488;
+    }
+    .activity-type-pill.type-tarefa {
+      background: rgba(225, 29, 72, 0.1);
+      color: #e11d48;
+    }
+    .activity-type-pill.type-quiz {
+      background: rgba(217, 119, 6, 0.1);
+      color: #d97706;
+    }
+    .activity-type-pill.type-prova {
+      background: rgba(67, 56, 202, 0.1);
+      color: #4338ca;
+    }
+
+    [data-theme="dark"] .activity-type-pill.type-video { color: #a78bfa; }
+    [data-theme="dark"] .activity-type-pill.type-infografico { color: #38bdf8; }
+    [data-theme="dark"] .activity-type-pill.type-site { color: #2dd4bf; }
+    [data-theme="dark"] .activity-type-pill.type-tarefa { color: #fb7185; }
+    [data-theme="dark"] .activity-type-pill.type-quiz { color: #fbbf24; }
+    [data-theme="dark"] .activity-type-pill.type-prova { color: #818cf8; }
+
+    .activity-deadline-pill {
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+      background-color: var(--color-surface-2);
+      color: var(--color-text-muted);
+      border: 1px solid var(--color-border);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .activity-card-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--color-text-primary);
+      margin-bottom: 8px;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
+    .activity-card-btn {
+      margin-top: auto;
+      padding-top: 18px;
+    }
+
+    .activity-btn-action {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--color-surface-2);
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .activity-btn-action:hover {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+      box-shadow: 0 4px 12px rgba(11, 10, 50, 0.2);
+    }
+
+    [data-theme="dark"] .activity-btn-action:hover {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+
+    /* ── Profile Card (Premium Glass & Accent) ───────────── */
+    .profile-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(11, 10, 50, 0.04), 0 6px 16px rgba(11, 10, 50, 0.05);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+    }
+
+    .profile-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px -4px rgba(11, 10, 50, 0.1);
+    }
+
     .profile-card-header {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
-      padding: 28px 24px 52px;
+      background: linear-gradient(135deg, #07061f 0%, #0B0A32 60%, #15144a 100%);
+      padding: 30px 24px 54px;
       position: relative;
+      text-align: center;
     }
 
     .profile-card-header::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(204,164,59,.15) 0%, transparent 70%);
+      background: radial-gradient(circle at 50% 30%, rgba(204, 164, 59, 0.2) 0%, transparent 65%);
       pointer-events: none;
     }
 
     .profile-avatar {
-      width: 72px;
-      height: 72px;
+      width: 76px;
+      height: 76px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--gold-dark), var(--gold));
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 32px;
-      border: 4px solid rgba(255,255,255,.15);
-      box-shadow: 0 4px 16px rgba(0,0,0,.25);
+      color: #fff;
+      border: 4px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
       position: relative;
       z-index: 1;
       margin: 0 auto;
+      transition: transform 0.25s ease;
+    }
+
+    .profile-card:hover .profile-avatar {
+      transform: scale(1.05);
     }
 
     .profile-card-body {
       padding: 0 24px 24px;
-      margin-top: -28px;
+      margin-top: -30px;
       text-align: center;
+      position: relative;
+      z-index: 2;
     }
 
     .profile-level-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       background: var(--color-surface);
-      border: 1.5px solid var(--color-border);
+      border: 1px solid var(--color-border);
       border-radius: var(--radius-full);
-      padding: 4px 14px 4px 8px;
+      padding: 5px 16px 5px 8px;
       font-size: var(--text-sm);
       font-weight: 700;
       color: var(--color-text-primary);
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
       margin-bottom: 8px;
     }
 
     .profile-level-dot {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--gold-dark), var(--gold));
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--navy);
     }
 
     .profile-subtitle {
-      font-size: var(--text-sm);
+      font-size: var(--text-xs);
+      font-weight: 500;
       color: var(--color-text-muted);
       margin-bottom: 20px;
     }
 
     .xp-track {
       background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
       border-radius: var(--radius-full);
-      height: 8px;
+      height: 9px;
       overflow: hidden;
       margin-bottom: 8px;
+      padding: 1px;
     }
 
     .xp-fill {
       height: 100%;
       border-radius: var(--radius-full);
-      background: linear-gradient(90deg, var(--gold-dark), var(--gold));
-      transition: width .6s cubic-bezier(.4,0,.2,1);
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+      transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 0 10px rgba(204, 164, 59, 0.4);
     }
 
     .xp-meta {
       display: flex;
       justify-content: space-between;
-      font-size: var(--text-xs);
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--color-text-muted);
     }
 
-    .xp-meta span:last-child { color: var(--gold-dark); }
+    .xp-meta span:last-child { 
+      color: var(--gold); 
+      font-weight: 700;
+    }
 
-    /* ── BrazilGuessr Card ───────────────────────────────── */
+    /* ── BrazilGuessr & Rota 27 Cards ────────────────────── */
     .bg-card {
       background: var(--color-surface);
       border: 1px solid var(--color-border);
-      border-radius: var(--radius-xl);
+      border-radius: 18px;
       overflow: hidden;
+      box-shadow: 0 1px 3px rgba(11, 10, 50, 0.04), 0 6px 16px rgba(11, 10, 50, 0.05);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+    }
+
+    .bg-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px -4px rgba(11, 10, 50, 0.1);
     }
 
     .bg-card-banner {
-      background: linear-gradient(135deg, #0c2340 0%, #1a3a5c 100%);
-      padding: 20px 20px 32px;
+      background: linear-gradient(135deg, #090826 0%, #102542 100%);
+      padding: 22px 22px 34px;
       position: relative;
       overflow: hidden;
     }
 
     .bg-card-banner::after {
-      content: '<i class="fa-solid fa-map"></i>';
+      content: '';
       position: absolute;
-      right: -8px;
-      bottom: -16px;
-      font-size: 80px;
-      opacity: .12;
+      right: -10px;
+      bottom: -15px;
+      width: 90px;
+      height: 90px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cca43b' stroke-width='1.5'%3E%3Cpolygon points='1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6'%3E%3C/polygon%3E%3Cline x1='8' y1='2' x2='8' y2='18'%3E%3C/line%3E%3Cline x1='16' y1='6' x2='16' y2='22'%3E%3C/line%3E%3C/svg%3E");
+      background-size: contain;
+      background-repeat: no-repeat;
+      opacity: 0.12;
       transform: rotate(-10deg);
       pointer-events: none;
     }
 
     .bg-card-banner h4 {
       font-family: var(--font-display);
-      font-size: var(--text-base);
+      font-size: 1.05rem;
       font-weight: 700;
       color: #fff;
       margin-bottom: 4px;
       position: relative;
       z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .bg-card-banner p {
-      font-size: var(--text-sm);
-      color: rgba(255,255,255,.6);
+      font-size: var(--text-xs);
+      color: rgba(255, 255, 255, 0.7);
       position: relative;
       z-index: 1;
     }
 
     .bg-card-body {
-      padding: 0 20px 20px;
-      margin-top: -16px;
+      padding: 0 20px 22px;
+      margin-top: -18px;
+      position: relative;
+      z-index: 2;
     }
 
     .bg-attempts {
       background: var(--color-surface);
-      border: 1.5px solid var(--color-border);
-      border-radius: var(--radius-lg);
-      padding: 14px 16px;
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 14px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 14px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
     }
 
     .bg-attempts-label {
-      font-size: var(--text-sm);
+      font-size: var(--text-xs);
+      font-weight: 600;
       color: var(--color-text-muted);
     }
 
     .bg-attempts-value {
       font-family: var(--font-display);
-      font-size: var(--text-2xl);
+      font-size: 1.5rem;
       font-weight: 700;
       color: var(--navy);
+      font-feature-settings: 'tnum';
+    }
+
+    [data-theme="dark"] .bg-attempts-value {
+      color: var(--gold);
     }
 
 
@@ -477,11 +677,16 @@
     <!-- ── Page Header ── -->
     <header class="page-header">
       <div class="page-header-left">
-        <h1 class="page-title">Dashboard</h1>
-        <p class="page-subtitle">Bem-vindo de volta ao GeoEduca!</p>
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
+          <h1 class="page-title">Dashboard</h1>
+          <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 3px 10px; border-radius: 9999px; background: rgba(204, 164, 59, 0.12); color: var(--gold); border: 1px solid rgba(204, 164, 59, 0.25);">Área do Aluno</span>
+        </div>
+        <p class="page-subtitle">Acompanhe suas tarefas, evolução de nível e pontuação na turma.</p>
       </div>
       <div class="page-header-right">
-        <a href="turmas.html" class="btn btn-primary" style="text-decoration:none;"><i class="fa-solid fa-users"></i> Minhas Turmas</a>
+        <a href="turmas.html" class="btn btn-primary" style="text-decoration:none; border-radius: 12px; font-weight: 700; box-shadow: 0 4px 14px rgba(204,164,59,0.25); display: inline-flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-users"></i> Minhas Turmas
+        </a>
       </div>
     </header>
 
@@ -503,6 +708,22 @@
                 <span id="pending-count">0</span> tarefa(s) pendente(s)
               </div>
             </div>
+          </div>
+
+          <!-- Alerta de Novas Notificações -->
+          <div id="dash-notif-banner" style="display:none; margin-top: 20px; background: linear-gradient(135deg, rgba(204,164,59,0.12), rgba(11,10,50,0.05)); border: 1px solid rgba(204,164,59,0.35); border-radius: var(--radius-lg); padding: 14px 18px; align-items: center; justify-content: space-between; gap: 14px; animation: fadeUp .4s ease both;">
+            <div style="display:flex; align-items:center; gap: 12px;">
+              <div style="width:36px; height:36px; border-radius:8px; background:var(--gold); color:#fff; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0;">
+                <i class="fa-solid fa-bell"></i>
+              </div>
+              <div>
+                <strong style="color:var(--color-text-primary); font-size:0.95rem; display:block;">Você tem novas notificações!</strong>
+                <p style="margin:2px 0 0; font-size:0.82rem; color:var(--color-text-muted);" id="dash-notif-text">Carregando avisos...</p>
+              </div>
+            </div>
+            <a href="notificacoes.html" class="btn btn-secondary btn-sm" style="text-decoration:none; white-space:nowrap;">
+              Ver Notificações &rarr;
+            </a>
           </div>
 
           

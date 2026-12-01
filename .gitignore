@@ -1,10 +1,23 @@
+iniciar.bat
 /iniciar.bat
+tudo.html
 /tudo.html
 /DOCUMENTAÇÃO_R4NDON.docx
 /*.docx
 /*.doc
 node_modules/
+
+# Arquivos de ambiente (.env)
 .env
+*.env
+.env.*
+GEOEduca.env
+
+# Skills instaladas
+.agent/skills/impeccable/
+.agent/skills/taste/
+.agent/skills/design-taste-frontend/
+
 *.json
 !package.json
 !package-lock.json

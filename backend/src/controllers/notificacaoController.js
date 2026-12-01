@@ -4,13 +4,13 @@ const listarNotificacoes = async (req, res) => {
     try {
         const alunoId = req.user.id;
         const snapshot = await db.collection('notificacoes')
-            .where('alunoId', '==', alunoId)
-            .orderBy('data', 'desc').get();
+            .where('alunoId', '==', alunoId).get();
 
         const notificacoes = snapshot.docs.map(doc => {
             const d = doc.data();
             return { id: doc.id, titulo: d.titulo, mensagem: d.mensagem, tipo: d.tipo, lida: d.lida, data: d.data };
         });
+        notificacoes.sort((a, b) => new Date(b.data || 0) - new Date(a.data || 0));
         res.json(notificacoes);
     } catch (error) {
         console.error(error);

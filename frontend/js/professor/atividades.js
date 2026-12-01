@@ -204,8 +204,11 @@ document.addEventListener('DOMContentLoaded', () => {
             ${aulaHtml}
           </div>
         </div>
-        <div class="activity-card-footer">
+        <div class="activity-card-footer" style="display:flex;gap:8px;align-items:center;">
           ${linkHtml}
+          <button class="btn btn-outline" style="padding:0.45rem 0.85rem;font-size:0.82rem;display:inline-flex;align-items:center;gap:6px;" onclick="event.stopPropagation(); openSendAtividade('${a.id}', '${(a.titulo || '').replace(/'/g, "\\'")}')" title="Enviar atividade para alunos ou salas">
+            <i class="fa-solid fa-paper-plane"></i> Enviar
+          </button>
           <button class="btn-icon-sm" title="Excluir atividade" onclick="deleteAtividade('${a.id}')">
             <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
           </button>
@@ -365,6 +368,128 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('searchInput')?.addEventListener('input', renderAtividades);
   document.getElementById('filterSala')?.addEventListener('change', renderAtividades);
   document.getElementById('filterTipo')?.addEventListener('change', renderAtividades);
+
+  // ─── Enviar Atividade (Modal & Lógica) ──────────────────────
+  let currentSendActId = null;
+
+  function populateSendActSalasSelect() {
+    const container = document.getElementById('custom-select-send-act-sala-options');
+    if (container) {
+      container.innerHTML = '<div class="custom-option selected" data-value="">Selecione a sala...</div>' +
+        salas.map(s => `<div class="custom-option" data-value="${s.id}">${s.nome}</div>`).join('');
+      setupCustomSelect('custom-select-send-act-sala', 'sendActSalaSelect');
+    }
+  }
+
+  function renderSendActAlunosList() {
+    const list = document.getElementById('sendActAlunosList');
+    if (!list) return;
+    if (!alunos || alunos.length === 0) {
+      list.innerHTML = '<div style="color:#6b7280;">Nenhum aluno encontrado.</div>';
+      return;
+    }
+    list.innerHTML = alunos.map(a => `
+      <label class="send-act-student-item" style="display:flex; gap:0.6rem; align-items:center; margin-bottom:0.75rem; cursor:pointer;" data-nome="${a.nome.toLowerCase()}">
+        <input type="checkbox" data-aluno-id="${a.id}" />
+        <div style="display:flex; flex-direction:column;">
+          <span style="font-weight:600;color:#0f172a;">${a.nome}</span>
+          <span style="font-size:0.78rem;color:#6b7280;">RM: ${a.rm} • ${a.salaNome || ''}</span>
+        </div>
+      </label>
+    `).join('');
+  }
+
+  window.filterSendActStudents = function() {
+    const term = (document.getElementById('sendActSearchInput')?.value || '').toLowerCase();
+    const items = document.querySelectorAll('#sendActAlunosList .send-act-student-item');
+    items.forEach(el => {
+      if (el.dataset.nome.includes(term)) {
+        el.style.display = 'flex';
+      } else {
+        el.style.display = 'none';
+      }
+    });
+  };
+
+  function syncSendActBlocks() {
+    const type = document.querySelector('input[name="sendActTargetType"]:checked')?.value || 'sala';
+    const salaBlock = document.getElementById('sendActSalaBlock');
+    const alunosBlock = document.getElementById('sendActAlunosBlock');
+    if (salaBlock) salaBlock.style.display = type === 'sala' ? 'block' : 'none';
+    if (alunosBlock) alunosBlock.style.display = type === 'alunos' ? 'block' : 'none';
+  }
+
+  window.openSendAtividade = function(atividadeId, titulo) {
+    currentSendActId = atividadeId;
+    const sub = document.getElementById('send-act-subtitle');
+    if (sub && titulo) sub.textContent = `Enviar "${titulo}" para alunos ou sala.`;
+
+    populateSendActSalasSelect();
+    renderSendActAlunosList();
+
+    const salaRadio = document.querySelector('input[name="sendActTargetType"][value="sala"]');
+    if (salaRadio) salaRadio.checked = true;
+    syncSendActBlocks();
+
+    const dateInput = document.getElementById('sendActDataLimite');
+    if (dateInput) dateInput.value = '';
+
+    Modal.open('modal-send-act');
+  };
+
+  // Toggle destino
+  document.querySelectorAll('input[name="sendActTargetType"]').forEach(r => {
+    r.addEventListener('change', () => syncSendActBlocks());
+  });
+
+  // Botão confirmar envio
+  const btnSendActConfirm = document.getElementById('btnSendActConfirm');
+  if (btnSendActConfirm) {
+    btnSendActConfirm.addEventListener('click', async () => {
+      try {
+        if (!currentSendActId) {
+          Toast.error('Erro', 'Atividade não identificada.');
+          return;
+        }
+
+        const type = document.querySelector('input[name="sendActTargetType"]:checked')?.value || 'sala';
+        const dataLimite = document.getElementById('sendActDataLimite')?.value || null;
+
+        if (type === 'sala') {
+          const salaId = document.getElementById('sendActSalaSelect')?.value;
+          if (!salaId) {
+            Toast.error('Sala obrigatória', 'Selecione a sala de destino.');
+            return;
+          }
+
+          btnSendActConfirm.disabled = true;
+          btnSendActConfirm.textContent = 'Enviando...';
+          await api.post('/atividades/enviar', { atividadeId: currentSendActId, salaId, dataLimite });
+        } else {
+          const selected = Array.from(document.querySelectorAll('#sendActAlunosList input[type="checkbox"]:checked'))
+            .map(el => el.getAttribute('data-aluno-id'));
+
+          if (!selected.length) {
+            Toast.error('Selecione alunos', 'Escolha pelo menos um aluno.');
+            return;
+          }
+
+          btnSendActConfirm.disabled = true;
+          btnSendActConfirm.textContent = 'Enviando...';
+          await api.post('/atividades/enviar', { atividadeId: currentSendActId, alunoIds: selected, dataLimite });
+        }
+
+        Modal.close('modal-send-act');
+        Toast.success('Atividade enviada com sucesso!');
+      } catch (err) {
+        console.error(err);
+        Toast.error('Erro ao enviar atividade', err.message || 'Tente novamente.');
+      } finally {
+        btnSendActConfirm.disabled = false;
+        btnSendActConfirm.innerHTML = '<i class="fa-solid fa-paper-plane" style="margin-right: 5px;"></i> Enviar Atividade';
+      }
+    });
+  }
 
   // ─── Init ───────────────────────────────────────────────────
   loadData();
