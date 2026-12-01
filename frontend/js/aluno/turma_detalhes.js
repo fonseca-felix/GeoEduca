@@ -71,16 +71,13 @@ async function carregarRanking(salaId) {
                 tituloHtml = `<span style="font-size:0.6rem; color:var(--navy-light); font-weight:800; text-transform:uppercase; display:block;">${titulo}</span>`;
             }
 
-            const initial = r.nome.charAt(0).toUpperCase();
-            const avatarContent = icone 
-                ? `<i class="${icone}"></i>` 
-                : initial;
+            const avatarContent = AvatarSystem.renderHtml(icone, r.nome);
             
             const div = document.createElement('div');
             div.className = `ranking-item ${r.voce ? 'is-me' : ''}`;
             div.innerHTML = `
                 <div class="r-pos">#${i + 1}</div>
-                <div class="${bordaClass}" style="${bordaStyle}">
+                <div class="${bordaClass}" style="${bordaStyle} overflow:hidden; padding:0;">
                     ${avatarContent}
                 </div>
                 <div class="r-info">

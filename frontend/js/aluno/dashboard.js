@@ -192,11 +192,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const profileAvatarEl = document.querySelector('.profile-avatar');
         if (profileAvatarEl && user) {
             
-            if (user.iconeAtual) {
-                profileAvatarEl.innerHTML = `<i class="${user.iconeAtual}"></i>`;
-            } else {
-                profileAvatarEl.innerHTML = `<i class="fa-solid fa-graduation-cap"></i>`;
-            }
+            profileAvatarEl.innerHTML = AvatarSystem.renderHtml(user.iconeAtual, user.nome);
+            profileAvatarEl.style.overflow = 'hidden';
+            profileAvatarEl.style.padding = '0';
             
             profileAvatarEl.className = 'profile-avatar'; // reset
             if (user.bordaAtual && user.bordaAtual !== 'transparent') {

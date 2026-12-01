@@ -1,5 +1,8 @@
 /iniciar.bat
 /tudo.html
+/DOCUMENTAÇÃO_R4NDON.docx
+/*.docx
+/*.doc
 node_modules/
 .env
 *.json

@@ -370,6 +370,84 @@ function timeAgo(dateStr) {
   return `${Math.floor(diff / 86400)}d atrás`;
 }
 
+// ==========================================
+// AVATAR SYSTEM (46 Avatares Oficiais GeoEduca)
+// ==========================================
+const AvatarSystem = {
+  LEGACY_MAP: {
+    'fa-solid fa-user': 'avatar-usuario.png',
+    'fa-solid fa-earth-americas': 'avatar-mundo.png',
+    'fa-solid fa-map-location-dot': 'avatar-mapa.png',
+    'fa-solid fa-compass': 'avatar-bussola.png',
+    'fa-solid fa-mountain-sun': 'avatar-montanhas.png',
+    'fa-solid fa-tree': 'avatar-arvore.png',
+    'fa-solid fa-water': 'avatar-oceano.png',
+    'fa-solid fa-city': 'avatar-cidade.png',
+    'fa-solid fa-plane': 'avatar-aviao.png',
+    'fa-solid fa-rocket': 'avatar-foguete.png',
+    'fa-solid fa-meteor': 'avatar-meteoro.png',
+    'fa-solid fa-star': 'avatar-estrela.png',
+    'fa-solid fa-sun': 'avatar-sol.png',
+    'fa-solid fa-moon': 'avatar-lua.png',
+    'fa-solid fa-crown': 'avatar-coroa.png',
+    'fa-solid fa-gem': 'avatar-gema.png',
+    'fa-solid fa-fire': 'avatar-fogo.png',
+    'fa-solid fa-bolt': 'avatar-raio.png',
+    'fa-brands fa-space-awesome': 'avatar-espaco.png',
+    'fa-solid fa-dragon': 'avatar-dragao.png'
+  },
+
+  getBasePath() {
+    const script = document.querySelector('script[src*="js/ui.js"]');
+    if (script) {
+      const src = script.getAttribute('src') || '';
+      const idx = src.indexOf('js/ui.js');
+      if (idx >= 0) return src.slice(0, idx);
+    }
+    return '../';
+  },
+
+  getLetterFile(nome) {
+    const clean = String(nome || 'A')
+      .trim()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+    const match = clean.match(/[a-z]/);
+    return `letra-${match ? match[0] : 'a'}.png`;
+  },
+
+  resolveUrl(iconeAtual, nome, basePath) {
+    const base = typeof basePath === 'string' ? basePath : this.getBasePath();
+    const val = String(iconeAtual || '').trim();
+
+    if (!val || val === 'nenhum') {
+      return `${base}assets/avatars/${this.getLetterFile(nome)}`;
+    }
+    if (this.LEGACY_MAP[val]) {
+      return `${base}assets/avatars/${this.LEGACY_MAP[val]}`;
+    }
+    if (/\.(png|webp|jpg|jpeg|svg)$/i.test(val)) {
+      const file = val.split('/').pop();
+      return `${base}assets/avatars/${file}`;
+    }
+    return null;
+  },
+
+  renderHtml(iconeAtual, nome, opts = {}) {
+    const url = this.resolveUrl(iconeAtual, nome, opts.basePath);
+    const alt = String(opts.alt || (nome ? `Avatar de ${nome}` : 'Avatar')).replace(/"/g, '&quot;');
+    if (url) {
+      return `<img src="${url}" alt="${alt}" class="geo-avatar-img" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;" loading="lazy" decoding="async" />`;
+    }
+    if (iconeAtual) {
+      return `<i class="${iconeAtual}" style="font-size:1.2rem;"></i>`;
+    }
+    return Auth.getInitials(nome || 'U');
+  }
+};
+window.AvatarSystem = AvatarSystem;
+
 function initPage(tipo) {
   Theme.init();
   Sidebar.init();
@@ -398,7 +476,13 @@ function initPage(tipo) {
   }
 
   if (avatarEl) {
-     if(user.iconeAtual) avatarEl.innerHTML = `<i class="${user.iconeAtual}" style="font-size:1.2rem;"></i>`; else avatarEl.textContent = Auth.getInitials(user.nome);
+     if (tipo === 'aluno' || user.iconeAtual) {
+         avatarEl.innerHTML = AvatarSystem.renderHtml(user.iconeAtual, user.nome);
+         avatarEl.style.overflow = 'hidden';
+         avatarEl.style.padding = '0';
+     } else {
+         avatarEl.textContent = Auth.getInitials(user.nome);
+     }
 
      // Remove any existing anim-* classes
      avatarEl.className = 'sidebar-user-avatar';
@@ -423,7 +507,13 @@ function initPage(tipo) {
   // Update header profile button if exists
   const headerAvatar = document.querySelector('.page-header-right .avatar');
   if (headerAvatar) {
-     if(user.iconeAtual) headerAvatar.innerHTML = `<i class="${user.iconeAtual}" style="font-size:1.2rem;"></i>`; else headerAvatar.textContent = Auth.getInitials(user.nome);
+     if (tipo === 'aluno' || user.iconeAtual) {
+         headerAvatar.innerHTML = AvatarSystem.renderHtml(user.iconeAtual, user.nome);
+         headerAvatar.style.overflow = 'hidden';
+         headerAvatar.style.padding = '0';
+     } else {
+         headerAvatar.textContent = Auth.getInitials(user.nome);
+     }
 
      headerAvatar.className = 'avatar';
      headerAvatar.style.borderRadius = '50%';

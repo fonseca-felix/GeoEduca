@@ -257,12 +257,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (aluno && aluno.nome) {
             nomeEl.textContent = aluno.nome;
             rmEl.textContent = `RM: ${user.rm || '---'}`;
-            // Se tiver icone personalizado
-            if (user.iconeAtual) {
-                avatarEl.innerHTML = `<i class="${user.iconeAtual}"></i>`;
-            } else {
-                avatarEl.innerHTML = `<i class="fa-solid fa-graduation-cap"></i>`;
-            }
+            // Renderiza avatar oficial (ou letra correspondente)
+            avatarEl.innerHTML = AvatarSystem.renderHtml(user.iconeAtual, aluno.nome || user.nome);
+            avatarEl.style.overflow = 'hidden';
+            avatarEl.style.padding = '0';
         }
     } catch (e) {
         console.error('Erro ao carregar perfil', e);

@@ -124,6 +124,34 @@
       background: var(--color-surface-2);
     }
 
+    .notif-item:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: -3px;
+      background: var(--color-surface-2);
+    }
+
+    .notif-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      align-self: center;
+    }
+
+    .notif-arrow {
+      font-size: 12px;
+      color: var(--color-text-muted);
+      opacity: 0.6;
+      transition: transform var(--transition-fast), opacity var(--transition-fast), color var(--transition-fast);
+    }
+
+    .notif-item:hover .notif-arrow,
+    .notif-item:focus-visible .notif-arrow {
+      transform: translateX(3px);
+      opacity: 1;
+      color: var(--color-text-primary);
+    }
+
     .notif-item.unread {
       background: rgba(11, 10, 50, 0.025);
     }

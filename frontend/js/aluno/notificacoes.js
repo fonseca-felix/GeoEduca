@@ -20,11 +20,28 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const typeIcon = (tipo) => {
-        if (tipo === 'atividade') return '<i class="fa-solid fa-file-pen"></i>';
-        if (tipo === 'prova')     return '<i class="fa-solid fa-clipboard-list"></i>';
-        if (tipo === 'quiz')      return '<i class="fa-solid fa-gamepad"></i>';
-        return '<i class="fa-solid fa-bell"></i>';
+        if (tipo === 'atividade') return '<i class="fa-solid fa-file-pen" aria-hidden="true"></i>';
+        if (tipo === 'prova')     return '<i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>';
+        if (tipo === 'quiz')      return '<i class="fa-solid fa-gamepad" aria-hidden="true"></i>';
+        return '<i class="fa-solid fa-bell" aria-hidden="true"></i>';
     };
+
+    const getDestination = (n) => {
+        const tipo = String(n.tipo || '').toLowerCase().trim();
+        if (tipo === 'atividade') return { url: 'atividades.html', label: 'Atividades' };
+        if (tipo === 'prova')     return { url: 'prova.html',      label: 'Provas' };
+        if (tipo === 'quiz')      return { url: 'quiz.html',       label: 'Quizzes' };
+
+        const texto = `${n.titulo || ''} ${n.mensagem || ''}`.toLowerCase();
+        if (texto.includes('prova'))     return { url: 'prova.html',      label: 'Provas' };
+        if (texto.includes('quiz'))      return { url: 'quiz.html',       label: 'Quizzes' };
+        if (texto.includes('atividade')) return { url: 'atividades.html', label: 'Atividades' };
+        return null;
+    };
+
+    const escapeHtml = (str) => String(str ?? '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
 
     const formatDate = (iso) => {
         const d = new Date(iso);
@@ -84,34 +101,65 @@ document.addEventListener('DOMContentLoaded', () => {
 
         list.innerHTML = filtered.map(n => {
             const tc = typeClass(n.tipo);
+            const dest = getDestination(n);
+            const safeId = escapeHtml(n.id);
+            const safeTitle = escapeHtml(n.titulo);
+            const safeMsg = escapeHtml(n.mensagem);
+            const statusText = n.lida ? 'Lida' : 'Não lida';
+            const ariaLabel = dest
+                ? `${safeTitle}. ${safeMsg}. ${statusText}. Abrir página de ${dest.label}.`
+                : `${safeTitle}. ${safeMsg}. ${statusText}.`;
+
             return `
             <li class="notif-item ${n.lida ? '' : 'unread'} ${tc}"
-                onclick="markAsRead('${n.id}', ${n.lida})">
-                <div class="notif-icon ${tc}">${typeIcon(n.tipo)}</div>
+                role="button"
+                tabindex="0"
+                aria-label="${ariaLabel}"
+                onclick="openNotification('${safeId}')"
+                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openNotification('${safeId}');}">
+                <div class="notif-icon ${tc}" aria-hidden="true">${typeIcon(n.tipo)}</div>
                 <div class="notif-content">
                     <div class="notif-top">
-                        <span class="notif-title">${n.titulo}</span>
+                        <span class="notif-title">${safeTitle}</span>
                         <span class="notif-time">${formatDate(n.data)}</span>
                     </div>
-                    <p class="notif-msg">${n.mensagem}</p>
+                    <p class="notif-msg">${safeMsg}</p>
                 </div>
-                <div class="notif-dot"></div>
+                <div class="notif-meta-right" aria-hidden="true">
+                    <div class="notif-dot"></div>
+                    ${dest ? '<i class="fa-solid fa-chevron-right notif-arrow"></i>' : ''}
+                </div>
             </li>`;
         }).join('');
     };
 
-    // ── Mark as read (single) ─────────────────────────────────
+    // ── Open notification: mark as read & navigate ───────────
+    window.openNotification = async (id) => {
+        const target = allNotifications.find(n => String(n.id) === String(id));
+        const dest = target ? getDestination(target) : null;
+
+        if (target && !target.lida) {
+            try {
+                await api.put(`/notificacoes/${id}/lida`);
+                target.lida = true;
+            } catch (e) {
+                console.error('Erro ao marcar como lida', e);
+            }
+        }
+
+        if (dest) {
+            window.location.href = dest.url;
+            return;
+        }
+
+        renderNotifications();
+        if (window.PushNotificacoes) window.PushNotificacoes.verificarNotificacoes();
+    };
+
+    // Mantém compatibilidade com chamadas diretas a markAsRead
     window.markAsRead = async (id, isRead) => {
         if (isRead) return;
-        try {
-            await api.put(`/notificacoes/${id}/lida`);
-            const target = allNotifications.find(n => n.id === id);
-            if (target) target.lida = true;
-            renderNotifications();
-            if (window.PushNotificacoes) window.PushNotificacoes.verificarNotificacoes();
-        } catch (e) {
-            console.error('Erro ao marcar como lida', e);
-        }
+        await window.openNotification(id);
     };
 
     // ── Mark all as read ──────────────────────────────────────

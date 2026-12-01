@@ -45,27 +45,27 @@ const BORDAS = [
 ];
 
 const ICONES = [
-    { id: 'nenhum', nome: 'Padrão (Letra)', nivel: 1, icone: '' },
-    { id: 'fa-solid fa-user', nome: 'Usuário', nivel: 1, icone: 'fa-solid fa-user' },
-    { id: 'fa-solid fa-earth-americas', nome: 'Mundo', nivel: 2, icone: 'fa-solid fa-earth-americas' },
-    { id: 'fa-solid fa-map-location-dot', nome: 'Mapa', nivel: 3, icone: 'fa-solid fa-map-location-dot' },
-    { id: 'fa-solid fa-compass', nome: 'Bússola', nivel: 4, icone: 'fa-solid fa-compass' },
-    { id: 'fa-solid fa-mountain-sun', nome: 'Montanhas', nivel: 5, icone: 'fa-solid fa-mountain-sun' },
-    { id: 'fa-solid fa-tree', nome: 'Árvore', nivel: 6, icone: 'fa-solid fa-tree' },
-    { id: 'fa-solid fa-water', nome: 'Oceano', nivel: 7, icone: 'fa-solid fa-water' },
-    { id: 'fa-solid fa-city', nome: 'Cidade', nivel: 8, icone: 'fa-solid fa-city' },
-    { id: 'fa-solid fa-plane', nome: 'Avião', nivel: 9, icone: 'fa-solid fa-plane' },
-    { id: 'fa-solid fa-rocket', nome: 'Foguete', nivel: 10, icone: 'fa-solid fa-rocket' },
-    { id: 'fa-solid fa-meteor', nome: 'Meteoro', nivel: 11, icone: 'fa-solid fa-meteor' },
-    { id: 'fa-solid fa-star', nome: 'Estrela', nivel: 12, icone: 'fa-solid fa-star' },
-    { id: 'fa-solid fa-sun', nome: 'Sol', nivel: 13, icone: 'fa-solid fa-sun' },
-    { id: 'fa-solid fa-moon', nome: 'Lua', nivel: 14, icone: 'fa-solid fa-moon' },
-    { id: 'fa-solid fa-crown', nome: 'Coroa', nivel: 15, icone: 'fa-solid fa-crown' },
-    { id: 'fa-solid fa-gem', nome: 'Gema', nivel: 16, icone: 'fa-solid fa-gem' },
-    { id: 'fa-solid fa-fire', nome: 'Fogo', nivel: 17, icone: 'fa-solid fa-fire' },
-    { id: 'fa-solid fa-bolt', nome: 'Raio', nivel: 18, icone: 'fa-solid fa-bolt' },
-    { id: 'fa-brands fa-space-awesome', nome: 'Espaço', nivel: 19, icone: 'fa-brands fa-space-awesome' },
-    { id: 'fa-solid fa-dragon', nome: 'Dragão', nivel: 20, icone: 'fa-solid fa-dragon' },
+    { id: 'nenhum', nome: 'Padrão (Letra)', nivel: 1, icone: '', legacy: '' },
+    { id: 'avatar-usuario', nome: 'Usuário', nivel: 1, icone: 'assets/avatars/avatar-usuario.png', legacy: 'fa-solid fa-user' },
+    { id: 'avatar-mundo', nome: 'Mundo', nivel: 2, icone: 'assets/avatars/avatar-mundo.png', legacy: 'fa-solid fa-earth-americas' },
+    { id: 'avatar-mapa', nome: 'Mapa', nivel: 3, icone: 'assets/avatars/avatar-mapa.png', legacy: 'fa-solid fa-map-location-dot' },
+    { id: 'avatar-bussola', nome: 'Bússola', nivel: 4, icone: 'assets/avatars/avatar-bussola.png', legacy: 'fa-solid fa-compass' },
+    { id: 'avatar-montanhas', nome: 'Montanhas', nivel: 5, icone: 'assets/avatars/avatar-montanhas.png', legacy: 'fa-solid fa-mountain-sun' },
+    { id: 'avatar-arvore', nome: 'Árvore', nivel: 6, icone: 'assets/avatars/avatar-arvore.png', legacy: 'fa-solid fa-tree' },
+    { id: 'avatar-oceano', nome: 'Oceano', nivel: 7, icone: 'assets/avatars/avatar-oceano.png', legacy: 'fa-solid fa-water' },
+    { id: 'avatar-cidade', nome: 'Cidade', nivel: 8, icone: 'assets/avatars/avatar-cidade.png', legacy: 'fa-solid fa-city' },
+    { id: 'avatar-aviao', nome: 'Avião', nivel: 9, icone: 'assets/avatars/avatar-aviao.png', legacy: 'fa-solid fa-plane' },
+    { id: 'avatar-foguete', nome: 'Foguete', nivel: 10, icone: 'assets/avatars/avatar-foguete.png', legacy: 'fa-solid fa-rocket' },
+    { id: 'avatar-meteoro', nome: 'Meteoro', nivel: 11, icone: 'assets/avatars/avatar-meteoro.png', legacy: 'fa-solid fa-meteor' },
+    { id: 'avatar-estrela', nome: 'Estrela', nivel: 12, icone: 'assets/avatars/avatar-estrela.png', legacy: 'fa-solid fa-star' },
+    { id: 'avatar-sol', nome: 'Sol', nivel: 13, icone: 'assets/avatars/avatar-sol.png', legacy: 'fa-solid fa-sun' },
+    { id: 'avatar-lua', nome: 'Lua', nivel: 14, icone: 'assets/avatars/avatar-lua.png', legacy: 'fa-solid fa-moon' },
+    { id: 'avatar-coroa', nome: 'Coroa', nivel: 15, icone: 'assets/avatars/avatar-coroa.png', legacy: 'fa-solid fa-crown' },
+    { id: 'avatar-gema', nome: 'Gema', nivel: 16, icone: 'assets/avatars/avatar-gema.png', legacy: 'fa-solid fa-gem' },
+    { id: 'avatar-fogo', nome: 'Fogo', nivel: 17, icone: 'assets/avatars/avatar-fogo.png', legacy: 'fa-solid fa-fire' },
+    { id: 'avatar-raio', nome: 'Raio', nivel: 18, icone: 'assets/avatars/avatar-raio.png', legacy: 'fa-solid fa-bolt' },
+    { id: 'avatar-espaco', nome: 'Espaço', nivel: 19, icone: 'assets/avatars/avatar-espaco.png', legacy: 'fa-brands fa-space-awesome' },
+    { id: 'avatar-dragao', nome: 'Dragão', nivel: 20, icone: 'assets/avatars/avatar-dragao.png', legacy: 'fa-solid fa-dragon' },
 ];
 
 let currentUser = null;
@@ -116,7 +116,7 @@ async function loadLevelInfo() {
         for (let t of TITULOS) {
             if (t.nivel <= currentLevel) nivelNome = t.nome;
         }
-        document.getElementById('nivel-nome').textContent = `Nível  - ${nivelNome}`;
+        document.getElementById('nivel-nome').textContent = `Nível ${currentLevel} - ${nivelNome}`;
         
     } catch (error) {
         console.error('Erro ao carregar XP:', error);
@@ -171,13 +171,13 @@ function renderBordas() {
             style = `border-color: ${b.cor}; box-shadow: 0 0 10px ${b.cor};`;
         }
 
-        const initial = currentUser.nome.charAt(0).toUpperCase();
+        const avatarHtml = AvatarSystem.renderHtml(currentUser.iconeAtual, currentUser.nome);
         
         const card = document.createElement('div');
         card.className = `cosmetico-card ${locked ? 'locked' : ''}`;
         card.innerHTML = `
             ${locked ? '<i class="fa-solid fa-lock lock-icon"></i>' : ''}
-            <div class="${cls}" style="${style}">${initial}</div>
+            <div class="${cls}" style="${style}">${avatarHtml}</div>
             <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--color-text-primary);">${b.nome}</h3>
             <p style="color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Borda de Avatar</p>
             ${btnHtml}
@@ -192,7 +192,9 @@ function renderIcones() {
     
     ICONES.forEach(i => {
         const locked = currentLevel < i.nivel;
-        const equipado = (currentUser.iconeAtual === i.icone) || (!currentUser.iconeAtual && i.icone === '');
+        const equipado = (currentUser.iconeAtual === i.icone)
+            || (i.legacy && currentUser.iconeAtual === i.legacy)
+            || (!currentUser.iconeAtual && i.icone === '');
         
         const btnHtml = locked 
             ? `<div class="req-nivel"><i class="fa-solid fa-lock"></i> Requer Nível ${i.nivel}</div>`
@@ -200,7 +202,7 @@ function renderIcones() {
                 ? `<button class="btn btn-success" disabled>Equipado</button>`
                 : `<button class="btn btn-primary" onclick="equipar('icone', '${i.icone}')">Equipar</button>`;
         
-        const iconHtml = i.icone ? `<i class="${i.icone}"></i>` : currentUser.nome.charAt(0).toUpperCase();
+        const iconHtml = AvatarSystem.renderHtml(i.icone, currentUser.nome, { alt: `Avatar ${i.nome}` });
 
         const card = document.createElement('div');
         card.className = `cosmetico-card ${locked ? 'locked' : ''}`;
