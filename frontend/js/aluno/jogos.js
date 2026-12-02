@@ -15,110 +15,97 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem('geoeduca_user', JSON.stringify(u));
   } catch (e) { /* ignore */ }
 
-        const games = [
+  const games = [
     {
       id: "'detetive_brasil'", title: 'Detetive do Brasil', category: 'Investigação',
-      image: '../assets/jogos/detetive_brasil.png',
       icon: '<i class="fa-solid fa-user-secret"></i>',
-      gradient: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)',
+      gradient: 'linear-gradient(135deg, #1e293b 0%, #0b0a32 100%)',
       desc: 'Siga pistas culturais e geográficas, interrogue testemunhas e capture o suspeito em até 72 horas com o Copero!',
-      dificuldade: 'Médio', tempoMedio: '72h de jogo'
+      dificuldade: 'Médio'
     },
     {
       id: "'missao_brasil'", title: 'Missão Brasil', category: 'Geografia',
-      image: '../assets/jogos/missao_brasil.png',
       icon: '<i class="fa-solid fa-earth-americas"></i>',
-      gradient: 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)',
+      gradient: 'linear-gradient(135deg, #0284c7 0%, #075985 100%)',
       desc: 'Explore bandeiras, capitais e biomas dos 27 estados! 3 vidas, 5 segundos por resposta, álbum e conquistas.',
-      dificuldade: 'Médio', tempoMedio: '5s / pergunta'
+      dificuldade: 'Médio'
     },
     {
       id: "'geobr'", title: 'GeoBr · Desafio do Brasil', category: 'Brasil',
-      image: '../assets/jogos/geobr.png',
-      icon: '<i class="fa-solid fa-flag"></i>',
-      gradient: 'linear-gradient(135deg, #047857 0%, #065f46 100%)',
+      icon: '<i class="fa-solid fa-map-location-dot"></i>',
+      gradient: 'linear-gradient(135deg, #059669 0%, #064e3b 100%)',
       desc: 'Quanto você conhece do Brasil? Enfrente os desafios de Bandeiras, Capitais e Biomas por região com o Copero!',
-      dificuldade: 'Médio', tempoMedio: '5s / pergunta'
+      dificuldade: 'Médio'
     },
     {
       id: "'geomundo'", title: 'GeoMundo · Jornada Mundial', category: 'Mundo',
-      image: '../assets/jogos/geomundo.png',
       icon: '<i class="fa-solid fa-globe"></i>',
-      gradient: 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
+      gradient: 'linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%)',
       desc: 'O mundo é sua próxima descoberta! 7 etapas pelos continentes com mapa interativo Leaflet e exploração de países.',
-      dificuldade: 'Médio', tempoMedio: '7 Etapas'
+      dificuldade: 'Médio'
     },
     {
       id: 4, title: 'Memória dos Biomas', category: 'Memória',
-      image: '../assets/jogos/memoria_biomas.webp',
       icon: '<i class="fa-solid fa-leaf"></i>',
       gradient: 'linear-gradient(135deg, #10b981 0%, #047857 100%)',
       desc: 'Vire as cartas e encontre os pares: nome do bioma e sua característica principal.',
-      dificuldade: 'Médio', tempoMedio: '4 min'
+      dificuldade: 'Médio'
     },
     {
       id: 5, title: 'Ordenando por Região', category: 'Regiões',
-      image: '../assets/jogos/ordenando_regioes.webp',
       icon: '<i class="fa-solid fa-map"></i>',
-      gradient: 'linear-gradient(135deg, #ef4444 0%, #991b1b 100%)',
+      gradient: 'linear-gradient(135deg, #dc2626 0%, #7f1d1d 100%)',
       desc: 'Classifique os estados nas 5 regiões do Brasil: Norte, Nordeste, Centro-Oeste, Sudeste e Sul.',
-      dificuldade: 'Fácil', tempoMedio: '3 min'
+      dificuldade: 'Fácil'
     },
     {
       id: 6, title: 'Hidrografias', category: 'Rios',
-      image: '../assets/jogos/hidrografias.webp',
       icon: '<i class="fa-solid fa-water"></i>',
       gradient: 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)',
       desc: 'Identifique os principais rios brasileiros pelas suas características e extensão.',
-      dificuldade: 'Difícil', tempoMedio: '3 min'
+      dificuldade: 'Difícil'
     },
     {
       id: 7, title: 'Desafio da Posição', category: 'Orientação',
-      image: '../assets/jogos/desafio_posicao.webp',
-      icon: '<i class="fa-regular fa-compass"></i>',
-      gradient: 'linear-gradient(135deg, #f43f5e 0%, #9f1239 100%)',
+      icon: '<i class="fa-solid fa-location-crosshairs"></i>',
+      gradient: 'linear-gradient(135deg, #e11d48 0%, #881337 100%)',
       desc: 'Responda perguntas sobre a posição geográfica dos estados e suas relações de vizinhança.',
-      dificuldade: 'Difícil', tempoMedio: '4 min'
+      dificuldade: 'Difícil'
     },
     {
       id: 8, title: 'Caça-Palavras', category: 'Vocabulário',
-      image: '../assets/jogos/caca_palavras.png',
       icon: '<i class="fa-solid fa-magnifying-glass"></i>',
-      gradient: 'linear-gradient(135deg, #14b8a6 0%, #0f766e 100%)',
+      gradient: 'linear-gradient(135deg, #0d9488 0%, #115e59 100%)',
       desc: 'Encontre capitais e estados brasileiros escondidos na grade de letras.',
-      dificuldade: 'Médio', tempoMedio: '5 min'
+      dificuldade: 'Médio'
     },
     {
       id: 9, title: 'Complete a Capital', category: 'Digitação',
-      image: '../assets/jogos/complete_capital.webp',
       icon: '<i class="fa-solid fa-pen-nib"></i>',
-      gradient: 'linear-gradient(135deg, #84cc16 0%, #3f6212 100%)',
+      gradient: 'linear-gradient(135deg, #65a30d 0%, #365314 100%)',
       desc: 'Complete o nome correto da capital com base na dica do estado e região.',
-      dificuldade: 'Médio', tempoMedio: '4 min'
+      dificuldade: 'Médio'
     },
     {
       id: 10, title: 'Fronteiras com Cronômetro', category: 'Fronteiras',
-      image: '../assets/jogos/fronteiras_cronometro.webp',
       icon: '<i class="fa-solid fa-stopwatch"></i>',
-      gradient: 'linear-gradient(135deg, #f59e0b 0%, #b45309 100%)',
+      gradient: 'linear-gradient(135deg, #d97706 0%, #92400e 100%)',
       desc: 'Marque todos os estados vizinhos antes do tempo acabar!',
-      dificuldade: 'Difícil', tempoMedio: '5 min'
+      dificuldade: 'Difícil'
     },
     {
       id: "'bandeira_estado'", title: 'Bandeira e Estado', category: 'Bandeiras',
-      image: '../jogos/bandeira-e-estado/assets/personagens/copero-bandeira.webp',
       icon: '<i class="fa-solid fa-flag"></i>',
       gradient: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)',
       desc: 'Leia a pista do Copero, descubra o estado correspondente e revele sua bandeira oficial!',
-      dificuldade: 'Médio', tempoMedio: '3 min'
+      dificuldade: 'Médio'
     },
     {
       id: "'rosa_ventos'", title: 'Desafio da Rosa dos Ventos', category: 'Orientação',
-      image: '../assets/jogos/desafio_rosa_ventos.png',
       icon: '<i class="fa-regular fa-compass"></i>',
-      gradient: 'linear-gradient(135deg, #cca43b 0%, #a3822d 100%)',
+      gradient: 'linear-gradient(135deg, #cca43b 0%, #8a6c1e 100%)',
       desc: 'Treine seus reflexos e conhecimento geográfico encontrando as direções na Rosa dos Ventos!',
-      dificuldade: 'Fácil', tempoMedio: '2 min'
+      dificuldade: 'Fácil'
     }
   ];
 
@@ -143,17 +130,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const grid = document.getElementById('games-grid');
     grid.innerHTML = games.map(g => {
       const d = difCor[g.dificuldade];
-      const thumbContent = g.image
-        ? `<img src="${g.image}" alt="${g.title}" class="game-thumb-img" loading="lazy" decoding="async" />`
-        : `<div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-            font-size:48px;color:rgba(255,255,255,0.95);filter:drop-shadow(0 4px 12px rgba(0,0,0,.3))">${g.icon}</div>`;
       const thumbStyle = `background: ${g.gradient || 'linear-gradient(135deg, #0b0a32 0%, #1e1b4b 100%)'};`;
 
       return `
         <div class="game-card" onclick="playGame(${g.id}, '${g.title.replace(/'/g, "\\'")}')" tabindex="0"
           onkeydown="if(event.key==='Enter')playGame(${g.id},'${g.title.replace(/'/g, "\\'")}')">
           <div class="game-thumb" style="${thumbStyle}">
-            ${thumbContent}
+            <div class="game-thumb-icon" aria-hidden="true">${g.icon}</div>
             <div class="game-thumb-overlay">
               <span class="game-category">${g.category}</span>
               <span class="game-difficulty-badge" style="background:${d.bg};color:${d.c};border-color:${d.b};">

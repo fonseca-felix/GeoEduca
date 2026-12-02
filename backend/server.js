@@ -319,9 +319,15 @@ async function initFirestore() {
 async function startServer() {
     try {
         await initFirestore();
-        console.log(`🔥 Firebase Firestore conectado e inicializado`);
+        const { getDatabaseStatus } = require('./firebase/firebase-admin');
+        const dbStatus = getDatabaseStatus();
+        if (dbStatus.mode === 'local-json') {
+            console.log(`💾 Banco de dados em modo LOCAL JSON (${dbStatus.localFilePath})`);
+        } else {
+            console.log(`🔥 Firebase Firestore conectado e inicializado (com fallback automático para local-db.json)`);
+        }
     } catch (error) {
-        console.error('⚠️ Aviso: Erro ao inicializar Firestore (pode ser limite de cota). O servidor continuará rodando, mas o banco pode estar indisponível:', error.message);
+        console.error('⚠️ Aviso: Erro ao inicializar banco de dados:', error.message);
     }
 
     const initialPort = parseInt(process.env.PORT, 10) || 3001;

@@ -18,6 +18,12 @@ GEOEduca.env
 .agent/skills/taste/
 .agent/skills/design-taste-frontend/
 
+# Banco de dados local (backup/fallback do Firebase)
+local-db.json
+local-db.json.tmp
+backend/local-db.json
+backend/local-db.json.tmp
+
 *.json
 !package.json
 !package-lock.json
